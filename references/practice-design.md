@@ -130,3 +130,101 @@ For any open-case grading, give the AI: (1) the task's goal, (2) context and con
 requirement to cite specific fragments of the learner's answer, (7) the requirement to
 separate errors from defensible judgment calls. Treat AI feedback as a hypothesis to
 check, not a verdict.
+
+## MySQL Answer File Format
+
+For MySQL courses, answers must be delivered in **two formats**:
+
+### 1. JSON Metadata File (`answers/XX-lesson-answers.json`)
+
+Machine-readable file containing structured question data:
+
+```json
+{
+  "meta": {
+    "course": "课程名称",
+    "module": "M1",
+    "lesson": "L1",
+    "type": "lesson|checkpoint",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T00:00:00+08:00"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "prediction|completion|independent|exit-ticket|self-explanation|fill-table",
+      "title": "题目标题",
+      "prompt": "题目描述",
+      "answer_type": "text|code|table|number",
+      "answer": {
+        "text": "标准答案内容",
+        "format": "markdown|json",
+        "validated": true
+      },
+      "scoring": {
+        "partial": false,
+        "rubric": "评分标准描述"
+      }
+    }
+  ]
+}
+```
+
+### 2. Markdown Answer File (`answers/XX-lesson-answers.md`)
+
+Human-readable file with standardized sections:
+
+```
+# answers/XX-lesson-answers.md
+
+> 课程：课程名称 | L1 | 生成自 anything-to-course
+
+---
+
+## 元数据
+
+| 字段 | 值 |
+|------|-----|
+| module | M1 |
+| lesson | L1 |
+| type | lesson |
+| 题量 | 17 |
+
+---
+
+## 预测题答案
+
+**1. 题目描述...**
+
+答：答案内容
+
+---
+
+## 完成任务答案
+
+```java
+// 代码补全
+if (...) { ... }
+```
+
+---
+
+## 表格填空题答案
+
+| ID | 答案 |
+|----|------|
+| T1-R1C4 | 答案内容 |
+
+---
+
+## 独立任务答案
+
+| # | 场景 | 链路 | 行号 | 说明 |
+|---|------|------|------|------|
+| 1 | ... | ... | ... | ... |
+
+---
+
+## 出口检验答案
+
+**题1**：答案内容

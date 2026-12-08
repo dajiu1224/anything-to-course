@@ -164,6 +164,87 @@ In `00-syllabus.md`, tell the learner *how* to use the course: attempt before pe
 rate confidence, follow the review schedule, treat errors as material. Learners default
 to rereading — the course must teach them not to.
 
+## Output Format for MySQL Courses
+
+For MySQL courses (or any course requiring structured answer validation), the output
+structure must include **one JSON file per lesson** alongside the Markdown files.
+
+### JSON Answer File Structure
+
+Each answer file (`answers/XX-lesson-answers.json`) must contain:
+
+```json
+{
+  "meta": {
+    "course": "课程名称",
+    "module": "M1",
+    "lesson": "L1",
+    "type": "lesson|checkpoint",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T00:00:00+08:00"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "prediction|completion|independent|exit-ticket|self-explanation|fill-table",
+      "title": "题目标题",
+      "prompt": "题目描述",
+      "answer_type": "text|code|table|number",
+      "answer": {
+        "text": "标准答案内容",
+        "format": "markdown|json",
+        "validated": true
+      },
+      "scoring": {
+        "partial": false,
+        "rubric": "评分标准描述"
+      }
+    },
+    {
+      "id": "T1",
+      "type": "fill-table",
+      "title": "表格填空题标题",
+      "table": {
+        "headers": ["列1", "列2", "列3"],
+        "rows": [
+          {"cells": ["？", "？", "？"]},
+          {"cells": ["？", "？", "？"]}
+        ]
+      },
+      "answer": {
+        "cells": [
+          {"row": 1, "col": 2, "answer": "答案内容", "validated": true},
+          {"row": 2, "col": 3, "answer": "答案内容", "validated": true}
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Markdown Answer File Structure
+
+The corresponding Markdown file (`answers/XX-lesson-answers.md`) must contain:
+
+1. **Metadata table** (at the top):
+   ```
+   | 字段 | 值 |
+   |------|-----|
+   | module | M1 |
+   | lesson | L1 |
+   | type | lesson |
+   | 题量 | 17 |
+   ```
+
+2. **Problem sections** (matching JSON structure):
+   - `## 预测题答案` — prediction questions
+   - `## 完成任务答案` — completion tasks (with code blocks)
+   - `## 表格填空题答案` — table fill-in questions
+   - `## 独立任务答案` — independent tasks
+   - `## 出口检验答案` — exit tickets
+   - `## 自我解释参考答案` — self-explanation questions
+   - `## 99-checkpoint Q1 答案` — checkpoint questions
+
 ## Study mode — running a course as the tutor
 
 This skill also RUNS courses, not only writes them. When the user says "help me study

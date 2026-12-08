@@ -131,3 +131,114 @@ form gives the novice nothing to anchor it to.
 
 Cumulative checkpoints interleave tasks across modules in mixed order, because choosing
 which tool applies is exactly what interleaving trains.
+
+## MySQL Answer File Format Specification
+
+For MySQL courses, the answer files must follow this dual-format structure:
+
+### File Naming Convention
+
+- Markdown: `answers/M1-L1-answers.md`
+- JSON: `answers/M1-L1-answers.json`
+
+### Markdown Answer File Structure
+
+```
+# answers/XX-lesson-answers.md
+
+> 课程：课程名称 | L1 | 生成自 anything-to-course
+
+---
+
+## 元数据
+
+| 字段 | 值 |
+|------|-----|
+| module | M1 |
+| lesson | L1 |
+| type | lesson |
+| 题量 | 17 |
+
+---
+
+## 预测题答案
+
+**1. 题目描述...**
+
+答：答案内容
+
+---
+
+## 完成任务答案
+
+```java
+// 代码补全
+if (...) { ... }
+```
+
+---
+
+## 表格填空题答案
+
+| ID | 答案 |
+|----|------|
+| T1-R1C4 | 答案内容 |
+| T1-R2C4 | 答案内容 |
+
+---
+
+## 独立任务答案
+
+| # | 场景 | 链路 | 行号 | 说明 |
+|---|------|------|------|------|
+| 1 | ... | ... | ... | ... |
+
+---
+
+## 出口检验答案
+
+**题1**：答案内容
+```
+
+### JSON Answer File Structure
+
+```json
+{
+  "meta": {
+    "course": "课程名称",
+    "module": "M1",
+    "lesson": "L1",
+    "type": "lesson|checkpoint",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T00:00:00+08:00"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "prediction|completion|independent|exit-ticket|self-explanation|fill-table",
+      "title": "题目标题",
+      "prompt": "题目描述",
+      "answer_type": "text|code|table|number",
+      "answer": {
+        "text": "标准答案内容",
+        "format": "markdown|json",
+        "validated": true
+      },
+      "scoring": {
+        "partial": false,
+        "rubric": "评分标准描述"
+      }
+    }
+  ]
+}
+```
+
+### Validation Checklist
+
+Before delivering answers, verify:
+
+- [ ] Every Markdown answer file has corresponding JSON file
+- [ ] JSON file contains `meta` and `questions` arrays
+- [ ] Table fill-in questions use `T{n}-R{row}C{col}` format in JSON
+- [ ] Markdown has `## 表格填空题答案` section with ID column
+- [ ] All answers have `validated: true` in JSON
