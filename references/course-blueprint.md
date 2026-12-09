@@ -1,160 +1,137 @@
-# Course Blueprint: Canonical Structures
+# 课程蓝图：标准结构模板
 
-Templates for the course, module, and lesson level. Follow these when writing; deviate
-only with a stated reason (e.g., a 1-hour primer drops cumulative checkpoints).
+课程、模块和课时级别的模板。编写时遵循这些模板；仅在有明确理由时偏离（例如，1 小时入门课省略累积检查点）。
 
-## Course level
+## 课程级结构
 
 ```
-<course-name>/
-├── 00-syllabus.md
+<课程名>/
+├── 00-syllabus.md              # 能力目标、前置条件、模块地图、学习方法
 ├── modules/
-│   ├── 01-<module>/
-│   │   ├── 00-overview.md
-│   │   ├── 01-<lesson>.md ... NN-<lesson>.md
-│   │   └── 99-checkpoint.md
+│   ├── 01-<模块名>/
+│   │   ├── 00-overview.md      # 学习成果、实际价值、诊断测试
+│   │   ├── 01-<课时>.md ... NN-<课时>.md
+│   │   └── 99-checkpoint.md   # 模块末尾混合练习
 │   └── ...
-├── answers/                # one file per lesson: feedback, explanations, worked keys
-└── review-schedule.md
+├── answers/                   # 每个课时一个文件：反馈、解释、答案
+│   ├── XX-answers.md          # Markdown 人类可读版本
+│   └── XX-answers.json        # JSON 机器可读版本（供 build.py 使用）
+└── review-schedule.md         # 间隔复习计划，含日期/偏移
 ```
 
-### 00-syllabus.md must contain
+### `00-syllabus.md` 必须包含
 
-1. **Capabilities** — the 3–8 observable outcomes, phrased as "given X, you will be able
-   to Y to standard Z".
-2. **Who this is for / prerequisites** — what the learner should already know; a 5-minute
-   self-check with answers so they can verify.
-3. **Module map** — modules, their capabilities, and the dependency order.
-4. **How to study this course** — explicit instructions to the learner:
-   - attempt every task before opening the answer file;
-   - write the answer down (or say it aloud) — deciding "I'd know it" doesn't count;
-   - rate confidence before checking (sure / probably / guessing);
-   - follow `review-schedule.md`; reviews are retrieval, not rereading;
-   - errors are material — every wrong answer gets a retry after reading the feedback.
+1. **能力目标** — 3–8 个可观察的学习成果，格式为"给定 X，你将能够做到 Y，达到标准 Z"。
+2. **适合谁 / 前置条件** — 学习者应已掌握什么；附有答案的 5 分钟自测供学习者核实。
+3. **模块地图** — 模块、各自的能力目标和依赖顺序。
+4. **如何学习本课程** — 给学习者的明确操作指导：
+   - 打开答案文件前先尝试每道练习；
+   - 把答案写下来（或大声说出来）——心想"我应该知道"不算；
+   - 核对前先评定信心（确定 / 大概 / 在猜）；
+   - 遵循 `review-schedule.md`；复习是检索，不是重读；
+   - 错误是材料——每道错题读完反馈后都要重试。
 
-### review-schedule.md must contain
+### `review-schedule.md` 必须包含
 
-- A table: what to review, when (offsets from completing each module: +1 day, +7 days,
-  +21–30 days), and how (specific retrieval tasks, not "reread module 2").
-- Cumulative checkpoints every 2–3 modules with interleaved tasks from all prior modules.
-- A final note that finishing the course doesn't end the schedule — the last review lands
-  2–3 months out for anything the learner needs long-term.
+- 一张表格：复习什么、何时复习（完成每个模块后的偏移量：+1 天、+7 天、+21–30 天），以及如何复习（具体的检索任务，不是"重读第 2 模块"）。
+- 每 2–3 个模块一次累积检查点，包含所有前序模块的交错任务。
+- 最后说明：完成课程不代表计划结束——最后一次复习在 2–3 个月后，适用于需要长期保留的内容。
 
-## Module level (00-overview.md)
+## 模块级（`00-overview.md`）
 
-1. **Learning outcome** — what the learner will be able to do after this module.
-2. **Practical payoff** — where and why this capability matters (one paragraph, concrete).
-3. **Prerequisites** — terms and procedures assumed; which earlier module covers each.
-4. **Diagnostic** — 3–5 short retrieval questions on prerequisites plus one prediction
-   question about the new topic ("What do you think happens if...?"). Answered before the
-   module; the answer file says which lessons to revisit if items failed. No grades.
-5. **Module map** — lessons and how they build on each other.
+1. **学习成果** — 完成本模块后学习者能做什么。
+2. **实际价值** — 这项能力在哪里以及为什么重要（一段具体的文字）。
+3. **前置条件** — 假定已掌握的术语和程序；哪个早期模块覆盖了各前置条件。
+4. **诊断测试** — 3–5 道关于前置条件的简短检索问题，加一道关于新主题的预测问题（"你认为如果……会发生什么？"）。模块学习前完成；答案文件说明如果某项失败应回顾哪节课时。不评分。
+5. **模块地图** — 各课时及其相互依赖关系。
 
-## Lesson level — the canonical flow
+## 课时级 — 标准结构
 
-Every lesson follows this sequence. The order is the point: attempt precedes explanation,
-practice precedes answers, feedback precedes the retry.
+每节课遵循这个顺序。顺序是关键：尝试在讲解之前，练习在答案之前，反馈在重试之前。
 
-1. **Hook: a real problem.** Open with a situation, question, or decision the lesson
-   resolves — not with a definition.
-2. **Learner attempt or prediction.** One short prompt: "Before reading on, write down
-   how you would...". Feasible on prior knowledge; 1–3 minutes; explicitly low-stakes.
-3. **The principle, stated plainly.** After the attempt, name the core idea in one or two
-   sentences. Define every new term at first use (see First-use rule below).
-4. **Worked example.** Show not only *what* was done but *why*: why this method, what
-   signal in the problem points to it, what would have led to a different choice, where
-   the typical mistake hides, how to sanity-check the result.
-5. **Contrast.** At least one of: an analogous example from a different context; a
-   contrasting case needing a different solution; a counterexample that looks similar but
-   doesn't fit; or a question about which features are essential vs. incidental.
-6. **Self-explanation prompts.** 2–4 directed questions: Why is this step justified?
-   What principle does it rest on? What changes if we remove one condition? Why is the
-   alternative weaker here? How would you check your own conclusion?
-7. **Completion task.** A partially solved problem; the learner finishes it. The solved
-   part models the approach, the open part forces generation.
-8. **Independent task.** Solved without notes. Instructions and success criteria stated
-   *before* the task, in the task text.
-9. **Feedback — in `answers/`.** Never inline where eyes fall on it prematurely. See
-   `practice-design.md` for the feedback structure.
-10. **Retry or variation.** After feedback, a corrected attempt or a new variation of the
-    same task type.
-11. **Exit ticket.** 2–3 retrieval questions: at least one from this lesson, at least one
-    from an earlier lesson or module.
+> **重要**：所有章节标题必须使用中文。详见下方"章节标题对照表"。
 
-### First-use rule (applies everywhere: prose, examples, tasks, feedback, diagrams)
+1. **`## 诊断分析` / `## 真实场景` — 一个真实问题。** 以一个场景、问题或决策开篇，本课来解决它——不要以定义开篇。
+2. **`## 预测性问题` — 学习者尝试或预测。** 一个简短提示："继续读之前，写下你的……"。基于已有知识是可行的；1–3 分钟；明确为低风险。
+3. **`## 原理解析` — 清晰陈述原理。** 尝试之后，用一两句话说明核心概念。在首次使用时定义所有新术语（见下方"首次使用规则"）。
+4. **`## 示例演示` — 完整示例。** 不只展示*做了什么*，还要展示*为什么*：为什么用这个方法，问题中哪个信号指向它，什么会导致不同的选择，典型错误藏在哪里，如何做合理性验证。
+5. **`## 对比分析` — 对比。** 至少一个：来自不同情境的类比示例；需要不同解法的对比案例；看起来相似但不适用的反例；或关于哪些特征是本质的、哪些是偶然的问题。
+6. **`## 自我解释` — 自我解释提示。** 2–4 道引导性问题：为什么这一步是合理的？它依赖于什么原理？去掉一个条件后有什么变化？为什么替代方案在这里较弱？你如何验证自己的结论？
+7. **`## 完成任务` — 补全任务。** 一道部分已解的问题；学习者完成它。已解部分示范方法，开放部分强迫生成。
+8. **`## 独立任务` — 独立任务。** 合上笔记完成。指令和成功标准在任务文字中说明，放在任务*之前*。
+9. **反馈 — 在 `answers/` 中。** 绝不内联在练习前会被眼睛扫到的地方。反馈结构见 `practice-design.md`。
+10. **`## 变形练习` — 重试或变体。** 读完反馈后，纠正后的尝试或同类型任务的新变体。
+11. **`## 出口检验` — 出口检验。** 2–3 道检索问题：至少一道来自本课时，至少一道来自早期课时或模块。
 
-A term the target learner doesn't know must not carry explanatory load before it's
-defined. Template for first use:
+### 章节标题对照表
 
-> **Term** — what it is in plain words; the feature that distinguishes it from similar
-> concepts; why it matters for the current task.
+**所有章节标题必须使用中文**，不得使用英文原名。
 
-Example:
+| 课时结构位置 | 标准中文标题 | 禁用的英文名 |
+|---|---|---|
+| 真实场景/引入问题 | `## 诊断分析` 或 `## 真实场景` | ~~Hook~~ |
+| 学习者先尝试/预测 | `## 预测性问题` | ~~Learner Attempt~~ |
+| 原理讲解 | `## 原理解析` | ~~Principle~~ |
+| 完整示例 | `## 示例演示` | ~~Worked Example~~ |
+| 对比/反例 | `## 对比分析` | ~~Contrast~~ |
+| 自我解释 | `## 自我解释` | ~~Self-Explanation Prompts~~ |
+| 补全任务 | `## 完成任务` | ~~Completion Task~~ |
+| 独立任务 | `## 独立任务` | ~~Independent Task~~ |
+| 重试/变体 | `## 变形练习` | ~~Retry~~ |
+| 出口检验 | `## 出口检验` | ~~Exit Ticket~~ |
+| 模块检查点 | `## 综合检验` | ~~Checkpoint~~ |
 
-> **ARPU** — average revenue per user over a chosen period. It gauges how well the user
-> base is monetized, but by itself says nothing about profitability.
+### 首次使用规则（适用于所有地方：正文、示例、任务、反馈、图表）
 
-Not sufficient: expanding an abbreviation without explaining the meaning; defining a new
-term through other unexplained terms; exiling the definition to a distant glossary;
-hoping context will make it obvious; using several names for one concept without linking
-them; introducing a term for the first time inside a question whose answer depends on it.
+目标学习者不了解的术语，在定义之前不得承担解释负荷。首次使用的模板：
 
-If an example needs several new terms at once: pre-teach the minimal vocabulary in a
-short block, split the example into stages, replace non-essential jargon with plain
-words, and defer secondary terms until actually needed.
+> **术语** — 用通俗语言说它是什么；与相邻概念区别它的特征；为什么它在当前任务中重要。
 
-### Worked example anatomy (for step 4)
+示例：
 
-A complete instructional case contains: (1) goal, (2) context, (3) available data,
-(4) constraints, (5) the solution, (6) the reasoning path, (7) rejected alternatives,
-(8) the outcome, (9) limits of applicability, (10) the generalized principle. Not every
-case needs all ten spelled out, but reasoning, rejected alternatives, and the principle
-are never optional — a solution shown without them teaches imitation, not judgment.
+> **ARPU** — 单用户平均收入（Average Revenue Per User），衡量一段时间内的用户变现效率。它衡量用户基础的变现能力，但本身不能说明盈利情况。
 
-### Concreteness fading
+不充分的做法：只展开缩写而不解释含义；用其他未解释的术语定义新术语；把定义流放到遥远的词汇表；指望上下文自然明白；用多个名字指同一个概念但不加说明；在答案依赖某术语的问题里才第一次引入它。
 
-For abstract models, sequence representations: concrete instance → intermediate
-representation (diagram, table, semi-formal notation) → abstract form. Stopping at the
-concrete example welds the knowledge to its surface details; starting at the abstract
-form gives the novice nothing to anchor it to.
+如果一个示例同时需要多个新术语：在一个简短块里预先教授最少词汇，把示例分成几个阶段，用通俗词汇替换非必要术语，把次要术语推迟到真正需要时再引入。
 
-## Checkpoint level (99-checkpoint.md, every module; cumulative every 2–3 modules)
+### 完整示例解析（第 4 步用）
 
-1. Free recall of key ideas (no options given).
-2. Discrimination items between look-alike concepts/methods (with debriefed distractors).
-3. A procedural or computational task.
-4. A closed case with a constrained solution space.
-5. An open case with a rubric (see `quality-rubrics.md`).
-6. An integration task where the method is NOT named.
-7. A typical-errors review: common wrong answers with "why this is tempting and why it
-   fails".
+一个完整的教学案例包含：(1) 目标，(2) 情境，(3) 可用数据，(4) 约束，(5) 解法，(6) 推理路径，(7) 被否定的替代方案，(8) 结果，(9) 适用边界，(10) 归纳原理。不是每个案例都要写出全部十项，但推理、被否定的替代方案和原理是必选项——只展示解法不展示推理只教了模仿，不教判断。
 
-Cumulative checkpoints interleave tasks across modules in mixed order, because choosing
-which tool applies is exactly what interleaving trains.
+### 具体 → 抽象渐进（Concreteness Fading）
 
-## MySQL Answer File Format Specification
+对于抽象模型，按以下顺序呈现：具体实例 → 中间表示（图表、表格、半形式化符号）→ 抽象形式。止步于具体示例，会把知识绑定到表面细节；从抽象形式开始，新手无处着力。
 
-For MySQL courses, the answer files must follow this dual-format structure:
+## 检查点级（`99-checkpoint.md`，每个模块一次；每 2–3 模块一次累积）
 
-### File Naming Convention
+1. 关键概念的自由回忆（不给选项）。
+2. 形似概念/方法之间的辨析题（附有分析过的错误选项）。
+3. 一道程序性或计算性任务。
+4. 一道约束解法空间的封闭案例。
+5. 一道附有评分标准的开放案例（见 `quality-rubrics.md`）。
+6. 一道**不标明方法**的整合任务。
+7. 典型错误复盘：常见错误答案，附"为什么容易犯、为什么错"。
 
-- Markdown: `answers/M1-L1-answers.md`
-- JSON: `answers/M1-L1-answers.json`
+累积检查点以混合顺序交错各模块的任务，因为选择哪个工具适用正是交错训练所针对的能力。
 
-### Markdown Answer File Structure
+## 答案文件格式规范
 
-```
-# answers/XX-lesson-answers.md
+每个课时的答案文件必须同时有两个版本：
 
-> 课程：课程名称 | L1 | 生成自 anything-to-course
+### 文件命名约定
 
----
+- Markdown：`answers/XX-answers.md`（如 `answers/01-bptree.md`）
+- JSON：`answers/XX-answers.json`（如 `answers/01-bptree-answers.json`）
 
-## 元数据
+### Markdown 答案文件结构
+
+```markdown
+# 答案：<课时标题>
 
 | 字段 | 值 |
 |------|-----|
-| module | M1 |
+| module | M0 |
 | lesson | L1 |
 | type | lesson |
 | 题量 | 17 |
@@ -163,7 +140,7 @@ For MySQL courses, the answer files must follow this dual-format structure:
 
 ## 预测题答案
 
-**1. 题目描述...**
+**1. 题目描述**
 
 答：答案内容
 
@@ -171,10 +148,15 @@ For MySQL courses, the answer files must follow this dual-format structure:
 
 ## 完成任务答案
 
-```java
-// 代码补全
-if (...) { ... }
+```sql
+-- 完整代码（填入 A、B、C 的完整版本）
+ALTER TABLE orders ADD INDEX idx_user_status (user_id, status);
 ```
+
+| 空 | 答案 | 依据 |
+|----|------|------|
+| A | idx_user_status | 命名规范 |
+| B | status | 等值在前 |
 
 ---
 
@@ -182,63 +164,87 @@ if (...) { ... }
 
 | ID | 答案 |
 |----|------|
-| T1-R1C4 | 答案内容 |
-| T1-R2C4 | 答案内容 |
+| T1-R1C2 | 完整行数据 |
+| T1-R1C3 | 否 |
+| T1-R2C2 | 索引值 + 主键值 |
+| T1-R2C3 | 是 |
 
 ---
 
-## 独立任务答案
+## 自我解释参考答案
 
-| # | 场景 | 链路 | 行号 | 说明 |
-|---|------|------|------|------|
-| 1 | ... | ... | ... | ... |
+1. 解释 1...
+
+2. 解释 2...
 
 ---
 
 ## 出口检验答案
 
 **题1**：答案内容
+
+**题2**：答案内容
 ```
 
-### JSON Answer File Structure
+### JSON 答案文件结构
 
 ```json
 {
   "meta": {
     "course": "课程名称",
-    "module": "M1",
+    "module": "M0",
     "lesson": "L1",
-    "type": "lesson|checkpoint",
+    "type": "lesson",
     "generated_by": "anything-to-course",
     "generated_at": "2026-12-09T00:00:00+08:00"
   },
   "questions": [
     {
       "id": "Q1",
-      "type": "prediction|completion|independent|exit-ticket|self-explanation|fill-table",
-      "title": "题目标题",
-      "prompt": "题目描述",
-      "answer_type": "text|code|table|number",
+      "type": "prediction",
+      "title": "预测：B+Tree 叶子节点存什么？",
+      "prompt": "在读原理之前，写下你的预测",
+      "answer_type": "text",
       "answer": {
-        "text": "标准答案内容",
-        "format": "markdown|json",
+        "text": "完整行数据（聚簇索引）或索引值+主键值（二级索引）",
         "validated": true
-      },
-      "scoring": {
-        "partial": false,
-        "rubric": "评分标准描述"
+      }
+    },
+    {
+      "id": "C1",
+      "type": "completion",
+      "title": "代码填空：联合索引设计",
+      "answer": {
+        "blanks": [
+          {"key": "A", "answer": "idx_user_status"},
+          {"key": "B", "answer": "status"}
+        ]
+      }
+    },
+    {
+      "id": "T1",
+      "type": "fill-table",
+      "title": "表格填空：索引类型对比",
+      "answer": {
+        "cells": [
+          {"row": 1, "col": 2, "key": "T1-R1C2", "answer": "完整行数据", "validated": true},
+          {"row": 1, "col": 3, "key": "T1-R1C3", "answer": "否", "validated": true},
+          {"row": 2, "col": 2, "key": "T1-R2C2", "answer": "索引值 + 主键值", "validated": true},
+          {"row": 2, "col": 3, "key": "T1-R2C3", "answer": "是", "validated": true}
+        ]
       }
     }
   ]
 }
 ```
 
-### Validation Checklist
+### 交货前验证清单
 
-Before delivering answers, verify:
-
-- [ ] Every Markdown answer file has corresponding JSON file
-- [ ] JSON file contains `meta` and `questions` arrays
-- [ ] Table fill-in questions use `T{n}-R{row}C{col}` format in JSON
-- [ ] Markdown has `## 表格填空题答案` section with ID column
-- [ ] All answers have `validated: true` in JSON
+- [ ] 每个 Markdown 答案文件都有对应的 JSON 文件
+- [ ] JSON 文件包含 `meta` 和 `questions` 数组
+- [ ] 代码填空答案在 Markdown 中有 `| 空 | 答案 |` 表格
+- [ ] 表格填空答案在 Markdown 中有 `## 表格填空题答案` 章节，键格式为 `T{n}-R{row}C{col}`
+- [ ] 所有答案的 `validated` 字段为 `true`
+- [ ] 所有章节标题为中文
+- [ ] 代码块内有 `___[A]___` 等标记（如有代码填空）
+- [ ] 表格空白单元格有 `?` 或 `？`（如有表格填空）

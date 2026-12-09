@@ -4,174 +4,280 @@ description: Turn any source material — documents, notes, books, articles, tra
 license: MIT
 metadata:
   author: lowwwbank
-  version: "1.0"
+  version: "1.1"
 ---
 
-# Anything to Course
+# Anything to Course — 课程生成技能
 
-Build courses that change what the learner **can do**, not what they recognize.
+把任何材料变成一门真正教会人的课程，而不是堆砌内容。
 
-The failure mode to avoid: a "content dump" — well-organized explanations followed by a
-few recognition quizzes. It reads smoothly, feels clear, and evaporates within a week.
-Fluency is not learning. Every design decision in this skill exists to force effortful
-retrieval, spaced re-encounters, and transfer to new contexts, because those are the
-mechanisms that produce durable capability (see `references/learning-science.md` for the
-principles and the research behind them).
+**要避免的失败模式**："内容倾倒"——排版精美的讲解，后面跟几道识别型问答。读起来顺畅，感觉清晰，一周内烟消云散。流畅感不是学习。本技能的每一个设计决策，都是为了强迫**费力检索、间隔重遇和情境迁移**，因为这些才是产生持久能力的机制（见 `references/learning-science.md`）。
 
-## The one rule that governs everything
+## 唯一的核心规则
 
-> The unit of course design is not a topic or a page. It is a **new capability of the
-> learner** — something they can do after the course that they could not do before.
+> 课程设计的基本单位不是"主题"或"页面"，而是**学习者的一项新能力**——课后能做到、课前不能做到的事。
 
-Content that does not serve a capability gets cut. A capability without practice is a
-promise without a mechanism. A check that doesn't match the capability measures the
-wrong thing.
+不服务于任何能力的内容一律删除。没有练习的能力是空头承诺。与能力不匹配的考核在测量错误的东西。
 
-## Workflow
+## 工作流程
 
-### Step 0 — Intake
+### 第 0 步 — 信息采集
 
-Collect the source material and establish context. Ask the user (or infer and state
-assumptions explicitly if working autonomously):
+收集源材料并建立上下文。向用户提问（或在自主运行时明确说明假设）：
 
-1. **Audience** — who is the learner? What do they already know? What jargon is safe?
-2. **Target capabilities** — what should the learner be able to DO afterwards?
-3. **Scope and time budget** — a 2-hour primer and a 6-week course are different designs.
-4. **Delivery format** — markdown for self-study (default), slides, LMS-ready text, etc.
-5. **Stakes** — hobby curiosity vs. job-critical skill changes how much retention
-   engineering (reviews, checkpoints) the course needs.
+1. **受众** — 学习者是谁？已掌握什么？哪些术语可以直接使用？
+2. **目标能力** — 课后学习者应该能**做到**什么？
+3. **范围与时间预算** — 2 小时入门和 6 周课程是不同的设计。
+4. **交付格式** — 默认为自学 Markdown，也可以是幻灯片、LMS 文本等。
+5. **重要程度** — 业余爱好还是工作必备技能，决定需要多少保留工程（复习、检查点）。
 
-If the source material is thin in places, say so and either research the gap or mark it
-as an explicit assumption. Never invent facts to fill a chapter.
+如果源材料在某处不足，请说明并研究补充，或明确标记为假设。**绝不捏造事实来填充章节**。
 
-### Step 1 — Define capabilities, not topics
+### 第 1 步 — 定义能力，而非主题
 
-Convert the material into 3–8 observable capabilities. Each must answer four questions:
+把材料转化为 3–8 个可观察的能力。每项能力必须回答四个问题：
 
-1. What will the learner be able to do?
-2. In what situation?
-3. To what standard?
-4. How will we see that it formed?
+1. 学习者能做什么？
+2. 在什么情境下？
+3. 达到什么标准？
+4. 我们如何看出它已形成？
 
-Weak: *"Understand product metrics."*
-Strong: *"Given a product description and a set of metrics, the learner can choose the
-primary metric, justify the choice, reject plausible alternatives, and name one risk of
-misinterpreting it."*
+弱目标：*"理解产品指标。"*
+强目标：*"给定产品描述和一组指标，学习者能选出主要指标、说明选择理由、拒绝合理的替代方案，并指出一个误读风险。"*
 
-Weak objectives produce weak courses — you cannot design practice for "understand".
+弱目标产生弱课程——你无法为"理解"设计练习。
 
-### Step 2 — Map prerequisites and structure
+### 第 2 步 — 绘制前置条件与结构
 
-- Build a dependency graph: which capabilities rest on which concepts and procedures.
-- Slice into modules and lessons. **One lesson = one coherent capability**, a limited
-  set of new concepts, one connected mental model. If a task needs several not-yet-taught
-  operations, split the lesson or add stepping stones.
-- Order by dependencies, not by the source material's table of contents.
-- Plan a short diagnostic at each module start — its job is to choose the right level of
-  support, not to grade.
+- 建立依赖图：哪些能力依赖于哪些概念和程序。
+- 切分为模块和课时。**一课时 = 一项连贯能力**，有限的新概念，一个相连的心智模型。若某任务需要尚未教授的操作，请拆分课时或添加中间步骤。
+- 按依赖关系排序，不按源材料的目录排序。
+- 在每个模块开头设置简短诊断——目的是校准支持力度，不是评分。
 
-Read `references/course-blueprint.md` before writing any lesson — it defines the
-canonical chapter flow this skill follows.
+编写任何课时之前，先阅读 `references/course-blueprint.md`，它定义了本技能遵循的标准章节结构。
 
-### Step 3 — Prove the format with one sample lesson
+### 第 3 步 — 用示例课时验证格式
 
-Before building the whole course, write ONE representative lesson (pick the most
-central capability, not the easiest) and show it to the user with a one-line note:
-"this is the format every lesson will follow — happy with the depth, tone, and
-practice style?". Why this step exists: it moves the user's first payoff from
-"30+ minutes in" to "5 minutes in", and it catches style/depth mismatches when
-fixing them costs one lesson, not a whole course. Adjust on feedback, then proceed.
-Skip only when the user explicitly asked for a fully autonomous run — and say so.
+在构建整门课程之前，先写**一节**有代表性的课时（选最核心的能力，不是最简单的），给用户看，附一句话说明：
+"这是每节课将遵循的格式——对深度、语气和练习方式满意吗？"
+这一步的作用：把用户的第一个回报从"30+ 分钟后"提前到"5 分钟内"，并在修改成本只有一节课时就发现风格或深度的不匹配。
+仅在用户明确要求全自动运行时跳过，并说明。
 
-### Step 4 — Write lessons using the canonical flow
+### 第 4 步 — 按标准结构编写课时
 
-Every lesson follows the attempt-first sequence (full detail and rationale in
-`references/course-blueprint.md`):
+每节课遵循"先尝试"的顺序（完整细节和理由见 `references/course-blueprint.md`）：
 
-1. Real problem or question the lesson answers
-2. Learner's short attempt or prediction **before** the explanation
-3. Clear statement of the principle
-4. Fully worked example — showing *why* each step, not just *what*
-5. Contrasting example or counterexample
-6. Self-explanation prompts
-7. Partially completed task
-8. Independent task, notes closed
-9. Feedback (in a separate answer file — never visible before the attempt)
-10. Corrected retry or new variation
-11. Exit ticket mixing current and previous lessons
+1. 本课要解决的真实问题或真实情境
+2. 学习者在读讲解之前的**短暂尝试或预测**
+3. 清晰陈述原理
+4. 完整示例——展示每一步**为什么**，不只是**做什么**
+5. 对比示例或反例
+6. 自我解释提示
+7. 部分完成的任务（补全任务）
+8. 独立任务，合上笔记完成
+9. 反馈（放在独立的答案文件里——绝不内联在练习之前）
+10. 纠正后的重试或新变体
+11. 出口检验，混合当前课时和之前课时的内容
 
-Two writing rules are non-negotiable:
+**两条不可违反的写作规则：**
 
-- **First-use rule**: never use a term the target learner doesn't know without defining
-  it in plain words at first substantive use. Pattern: *"**Term** — what it is in plain
-  words; what distinguishes it from neighbors; why it matters here."* Judge novelty by
-  the audience's vocabulary, not the author's.
-- **Example → principle**: every story or case ends with the transferable principle and
-  at least one contrast (different context, or a look-alike case where the principle
-  does NOT apply). One vivid example without contrast teaches surface details.
+- **首次使用规则**：不能在未向目标学习者定义某术语之前就用它承担解释负荷。模板：*"**术语** — 用通俗语言说明它是什么；与相邻概念的区别；为什么在这里重要。"* 以受众的词汇量为准，不以作者的为准。
+- **示例 → 原理**：每个故事或案例以可迁移的原理结尾，并至少有一个对比（不同情境，或一个看起来相似但原理不适用的案例）。只有生动示例没有对比，只教了表面细节。
 
-### Step 5 — Design practice and assessment
+#### 章节标题规范（强制）
 
-Read `references/practice-design.md` for the practice format matrix, question design,
-distractor rules, and feedback structure. Core constraints:
+**所有章节标题必须使用中文**。不得使用英文章节名（如 Hook、Learner Attempt、Completion Task 等）。
 
-- Practice format must match the capability (recall → free recall, not multiple choice;
-  tool selection → mixed tasks that don't name the method; judgment → open case with a
-  rubric).
-- Recall before recognition: the learner formulates an answer from memory first, rates
-  confidence, and only then sees options or the answer key.
-- Support fades: worked example → completion task → independent task → new context.
-- Some tasks must NOT name the method — in real work, problems don't arrive labeled with
-  the chapter title.
+标准中文章节名对照表：
 
-### Step 6 — Engineer retention
+| 课时结构位置 | 标准中文标题 | 说明 |
+|---|---|---|
+| 真实场景/引入问题 | `## 诊断分析` 或 `## 真实场景` | 以一个真实问题开篇 |
+| 学习者先尝试/预测 | `## 预测性问题` | 读讲解前先写答案 |
+| 原理讲解 | `## 原理解析` | 清晰陈述核心原理 |
+| 完整示例 | `## 示例演示` | 展示 why，不只是 what |
+| 对比/反例 | `## 对比分析` | 对比案例或反例 |
+| 自我解释 | `## 自我解释` | 2–4 道引导性问题 |
+| 补全任务 | `## 完成任务` | 部分完成的任务 |
+| 独立任务 | `## 独立任务` | 合上笔记独立完成 |
+| 重试/变体 | `## 变形练习` | 纠正后重试或新变体 |
+| 出口检验 | `## 出口检验` | 混合当前和之前课时 |
+| 检查点 | `## 综合检验` 或 `## 模块检查点` | 每 2–3 模块一次综合 |
 
-- Schedule spaced reviews: same day → +1 day → +7 days → +21–30 days, scaled to course
-  length. Every review requires retrieval, not rereading.
-- Each lesson's exit ticket pulls one or two items from earlier lessons.
-- Every 2–3 modules: a cumulative checkpoint with interleaved tasks from all previous
-  modules, including at least one integration task where the method is not named.
-- Emit a `review-schedule.md` so the learner knows when to return and to what.
+#### 交互式练习标记格式（强制）
 
-### Step 7 — Quality gate
+HTML 渲染工具（`build.py`）依赖以下标记来生成交互式答题框，**必须严格使用**：
 
-Before delivering, audit the whole course against the author checklist in
-`references/quality-rubrics.md`. Fix every violation — the checklist items are cheap to
-fix at this stage and expensive to discover as a learner. Also verify none of the
-anti-patterns (same file) survived: recognition-only quizzes, answers visible before
-attempts, terms used before definition, single examples without contrast, practice only
-at the end.
+**1. 代码填空题** — 在代码块内用 `___[A]___`、`___[B]___` 标记空白处：
 
-### Step 8 — Deliver
+````markdown
+```sql
+-- 补全：联合索引设计
+ALTER TABLE orders ADD INDEX ___[A]___ (user_id, ___[B]___);
+-- A: idx_user_status   B: status
+```
+````
 
-Default output structure (adapt if the user asked for a different format):
+对应答案文件中：
+```
+| 空 | 答案 | 依据 |
+|----|------|------|
+| A | idx_user_status | 命名规范：idx_ 前缀 + 字段组合 |
+| B | status | 过滤字段放前，范围字段放后 |
+```
+
+**2. 表格填空题** — 在表格单元格里放 `?` 或 `？`（需要学习者填写的位置）：
+
+```markdown
+| 索引类型 | 叶子节点存储内容 | 是否需要回表 |
+|----------|-----------------|-------------|
+| 聚簇索引 | ? | ? |
+| 二级索引 | ? | ? |
+```
+
+对应答案文件中（`## 表格填空题答案` 格式，键为 `T{表格编号}-R{行号}C{列号}`）：
+```
+## 表格填空题答案
+
+| ID | 答案 |
+|----|------|
+| T1-R1C2 | 完整行数据 |
+| T1-R1C3 | 否 |
+| T1-R2C2 | 索引值 + 主键值 |
+| T1-R2C3 | 是（需要回表查主键） |
+```
+
+**键名规则**：
+- `T1` = 该练习节内第 1 张表（从 1 开始计数，每个独立任务节重置）
+- `R1` = 第 1 个数据行（跳过表头行，从 1 开始）
+- `C2` = 第 2 列（从 1 开始）
+
+**3. 多项选择题** — 用 `A.`、`B.`、`C.`、`D.` 格式（build.py 自动渲染为单选题）：
+
+```markdown
+下列哪种情况会导致索引失效？
+
+A. WHERE user_id = 100
+B. WHERE LEFT(email, 5) = 'admin'
+C. WHERE status IN ('PAID', 'PENDING')
+D. WHERE amount BETWEEN 100 AND 500
+```
+
+### 第 5 步 — 设计练习与评估
+
+阅读 `references/practice-design.md` 获取练习格式矩阵、问题设计、错误选项规则和反馈结构。核心约束：
+
+- 练习格式必须与能力匹配（回忆 → 自由回忆，不用多选题；工具选择 → 不标明方法的混合任务；判断 → 附有评分标准的开放案例）。
+- 识别前先回忆：学习者先从记忆中构建答案，评定信心，然后才看选项或答案。
+- 支撑逐步撤除：完整示例 → 补全任务 → 独立任务 → 新情境。
+- 部分任务必须**不标明方法**——在真实工作中，问题不会贴上"本章标题"的标签。
+
+### 第 6 步 — 设计记忆保持
+
+- 安排间隔复习：同天 → +1 天 → +7 天 → +21–30 天，根据课程长度调整。每次复习要求检索，不是重读。
+- 每节课的出口检验引用一两个来自早期课时的内容。
+- 每 2–3 个模块：一次累积检查点，交错所有前序模块的任务，至少有一道整合任务不标明方法。
+- 输出 `review-schedule.md`，让学习者知道何时回来复习什么。
+
+### 第 7 步 — 质量关卡
+
+交付前，对照 `references/quality-rubrics.md` 的作者检查清单审核整门课程。修复每一条违规项——此时修改成本低，作为学习者发现则成本高。同时验证没有反模式（同一文件）：只有识别型问答、答案在尝试前可见、术语在定义前使用、单个示例没有对比、练习只在最后。
+
+**额外验证清单（中文格式要求）**：
+
+- [ ] 所有章节标题为中文（无 Hook、Learner Attempt 等英文）
+- [ ] 代码填空题有 `___[A]___` 等标记
+- [ ] 表格练习的空白单元格有 `?` 或 `？`
+- [ ] 答案文件中有 `| 空 | 答案 |` 表格（代码填空）
+- [ ] 答案文件中有 `## 表格填空题答案` + `T{n}-R{row}C{col}` 格式（表格填空）
+- [ ] `answers/` 目录下每个课时同时有 `.md` 和 `.json` 文件
+
+### 第 8 步 — 交付
+
+默认输出结构（如用户要求其他格式则调整）：
 
 ```
 <course-name>/
-├── 00-syllabus.md            # capabilities, prerequisites, module map, how to study
+├── 00-syllabus.md              # 能力目标、前置条件、模块地图、学习方法
 ├── modules/
-│   ├── 01-<module-name>/
-│   │   ├── 00-overview.md    # outcomes, why it matters, diagnostic
-│   │   ├── 01-<lesson>.md    # lessons per canonical flow
-│   │   └── 99-checkpoint.md  # end-of-module mixed practice
+│   ├── 01-<模块名>/
+│   │   ├── 00-overview.md      # 学习成果、实际价值、诊断测试
+│   │   ├── 01-<课时>.md        # 按标准结构编写的课时
+│   │   └── 99-checkpoint.md   # 模块末尾混合练习
 │   └── ...
-├── answers/                  # feedback + explanations, one file per lesson,
-│   └── ...                   # kept separate so answers aren't visible during attempts
-└── review-schedule.md        # spaced repetition plan with dates/offsets
+├── answers/                   # 反馈 + 解释，每个课时一个文件，
+│   ├── XX-lesson-answers.md   # Markdown 可读版本
+│   └── XX-lesson-answers.json # JSON 机器可读版本（供 build.py 使用）
+└── review-schedule.md         # 间隔复习计划，含日期/偏移
 ```
 
-In `00-syllabus.md`, tell the learner *how* to use the course: attempt before peeking,
-rate confidence, follow the review schedule, treat errors as material. Learners default
-to rereading — the course must teach them not to.
+在 `00-syllabus.md` 里告诉学习者**如何**使用本课程：先尝试再翻答案，评定信心，遵循复习计划，把错误当材料。学习者默认会重读——课程必须教他们不要这么做。
 
-## Output Format for MySQL Courses
+## 答案文件格式规范
 
-For MySQL courses (or any course requiring structured answer validation), the output
-structure must include **one JSON file per lesson** alongside the Markdown files.
+### Markdown 答案文件（`answers/XX-answers.md`）
 
-### JSON Answer File Structure
+```markdown
+# 答案：<课时标题>
 
-Each answer file (`answers/XX-lesson-answers.json`) must contain:
+| 字段 | 值 |
+|------|-----|
+| module | M1 |
+| lesson | L1 |
+| type | lesson |
+| 题量 | 17 |
+
+---
+
+## 预测题答案
+
+**1. 题目描述...**
+
+答：答案内容
+
+---
+
+## 完成任务答案
+
+```java
+// 代码补全（填入 A、B、C 的完整版本）
+ALTER TABLE orders ADD INDEX idx_user_status (user_id, status);
+```
+
+| 空 | 答案 | 依据 |
+|----|------|------|
+| A | idx_user_status | 命名规范 |
+| B | status | 等值在前 |
+
+---
+
+## 表格填空题答案
+
+| ID | 答案 |
+|----|------|
+| T1-R1C2 | 完整行数据 |
+| T1-R1C3 | 否 |
+
+---
+
+## 独立任务答案
+
+答案内容...
+
+---
+
+## 自我解释参考答案
+
+1. 解释...
+
+---
+
+## 出口检验答案
+
+**题1**：答案内容
+```
+
+### JSON 答案文件（`answers/XX-answers.json`）
 
 ```json
 {
@@ -179,42 +285,31 @@ Each answer file (`answers/XX-lesson-answers.json`) must contain:
     "course": "课程名称",
     "module": "M1",
     "lesson": "L1",
-    "type": "lesson|checkpoint",
+    "type": "lesson",
     "generated_by": "anything-to-course",
     "generated_at": "2026-12-09T00:00:00+08:00"
   },
   "questions": [
     {
       "id": "Q1",
-      "type": "prediction|completion|independent|exit-ticket|self-explanation|fill-table",
-      "title": "题目标题",
-      "prompt": "题目描述",
-      "answer_type": "text|code|table|number",
+      "type": "prediction",
+      "title": "预测：B+Tree 叶子节点存什么？",
+      "prompt": "在读原理之前，写下你的预测",
+      "answer_type": "text",
       "answer": {
-        "text": "标准答案内容",
-        "format": "markdown|json",
+        "text": "完整行数据（聚簇索引）或索引值+主键值（二级索引）",
+        "format": "markdown",
         "validated": true
-      },
-      "scoring": {
-        "partial": false,
-        "rubric": "评分标准描述"
       }
     },
     {
       "id": "T1",
       "type": "fill-table",
-      "title": "表格填空题标题",
-      "table": {
-        "headers": ["列1", "列2", "列3"],
-        "rows": [
-          {"cells": ["？", "？", "？"]},
-          {"cells": ["？", "？", "？"]}
-        ]
-      },
+      "title": "表格填空：索引类型对比",
       "answer": {
         "cells": [
-          {"row": 1, "col": 2, "answer": "答案内容", "validated": true},
-          {"row": 2, "col": 3, "answer": "答案内容", "validated": true}
+          {"row": 1, "col": 2, "key": "T1-R1C2", "answer": "完整行数据", "validated": true},
+          {"row": 1, "col": 3, "key": "T1-R1C3", "answer": "否", "validated": true}
         ]
       }
     }
@@ -222,49 +317,11 @@ Each answer file (`answers/XX-lesson-answers.json`) must contain:
 }
 ```
 
-### Markdown Answer File Structure
+## 学习模式 — 以导师身份运行课程
 
-The corresponding Markdown file (`answers/XX-lesson-answers.md`) must contain:
+本技能也**运行**课程，不只是编写课程。当用户说"帮我学这门课"、"测试我"、"运行复习课"，或指向本技能生成的课程时，切换到导师模式，遵循 `references/study-mode.md` 的会话协议：先检索，核对前先评定信心，尝试后再反馈，记录校准日志，以间隔计划为准决定复习内容。
+交付新课程后（第 8 步），明确提问："现在想让我带你做第一节学习吗？"——课程只有被学习才能发挥作用。
 
-1. **Metadata table** (at the top):
-   ```
-   | 字段 | 值 |
-   |------|-----|
-   | module | M1 |
-   | lesson | L1 |
-   | type | lesson |
-   | 题量 | 17 |
-   ```
+## 按需求缩放
 
-2. **Problem sections** (matching JSON structure):
-   - `## 预测题答案` — prediction questions
-   - `## 完成任务答案` — completion tasks (with code blocks)
-   - `## 表格填空题答案` — table fill-in questions
-   - `## 独立任务答案` — independent tasks
-   - `## 出口检验答案` — exit tickets
-   - `## 自我解释参考答案` — self-explanation questions
-   - `## 99-checkpoint Q1 答案` — checkpoint questions
-
-## Study mode — running a course as the tutor
-
-This skill also RUNS courses, not only writes them. When the user says "help me study
-this course", "quiz me", "run my review session", or points at a course produced by this
-skill (or any structured material), switch to tutor mode and follow the session protocol
-in `references/study-mode.md`: retrieval first, confidence before checking, feedback
-after the attempt, calibration log, and the spaced schedule as the source of what's due.
-After delivering a new course (Step 8), offer this explicitly: "Want me to run your
-first study session now?" — the course only works if somebody studies it.
-
-When the course will be graded by an AI (open cases, variations), embed the guardrails
-from `references/practice-design.md` § "AI as coach": give the AI the goal, context,
-rubric, and quality-level examples; require it to cite specific fragments of the
-learner's answer; and treat its feedback as a hypothesis, not a verdict. AI feedback
-without a rubric drifts toward generic praise.
-
-## Scaling to the request
-
-Not every request needs the full apparatus. A "quick 1-hour intro" still gets
-capability-first objectives, attempt-before-explanation, and retrieval practice — but
-fewer modules, a lighter review schedule, and no cumulative checkpoints. State what was
-cut and why. What never gets cut: practice with feedback, and answers hidden until after
-the attempt.
+不是每个请求都需要全套装置。"1 小时快速入门"仍然有能力优先目标、先尝试再讲解和检索练习——但模块更少、复习计划更轻、没有累积检查点。说明裁剪了什么以及为什么。**永远不裁剪**：有反馈的练习，以及在尝试之后才揭示的答案。
