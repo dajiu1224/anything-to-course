@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M1", "lesson": "L3",
+    "type": "lesson", "title": "分页查询优化",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "LIMIT 200000, 20为什么需要8秒？如何优化？", "answer_type": "text", "answer": {"text": "MySQL需要扫描并跳过前200000行。优化：游标分页（记录上一页最后id）或子查询分页（先查id再回表）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "解释扫描offset行的问题"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt", "prompt": "user_id=100 ORDER BY created_at DESC LIMIT 50000, 10为什么慢？如何优化？", "answer_type": "text", "answer": {"text": "需要扫描50010行并跳过前50000行。优化：游标分页，使用上一页最后created_at作为条件", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确识别offset扫描问题"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 填空", "table": {"headers": ["问题", "答案"], "rows": [{"cells": ["查询慢的原因", "______"]}, {"cells": ["游标分页的WHERE条件", "______"]}, {"cells": ["索引idx_price_created能用上吗？", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "需要扫描并跳过1500行（offset=1500）", "validated": true}, {"row": 2, "col": 1, "answer": "WHERE price BETWEEN 100 AND 500 AND (price, created_at) > (上一页最后价格, 上一页最后时间)", "validated": true}, {"row": 3, "col": 1, "answer": "是", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 文章列表分页", "prompt": "articles表author_id=100 ORDER BY score DESC LIMIT 50000, 20。分析慢查询原因，设计游标分页，以及跳页方案。", "answer_type": "code", "answer": {"text": "慢：扫描50020行+filesort。游标分页：WHERE author_id=100 AND (score, id) < (上一页score, 上一页id) ORDER BY score DESC, id DESC LIMIT 20。跳页：限制最大页数或缓存每10页游标。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出可行的游标分页方案"}},
+    {"id": "R1", "type": "retry", "title": "Retry 评论列表", "prompt": "comments表post_id=100 ORDER BY created_at ASC LIMIT 200000, 10。慢查询原因？如何游标分页（升序）？", "answer_type": "code", "answer": {"text": "慢：扫描200010行。游标分页：WHERE post_id=100 AND (created_at, id) > (上一页created_at, 上一页id) ORDER BY created_at ASC, id ASC LIMIT 10", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确写出升序游标条件"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "LIMIT offset, size慢的原因？", "answer_type": "text", "answer": {"text": "需要扫描并跳过offset行", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到扫描offset行"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "游标分页的核心思想？", "answer_type": "text", "answer": {"text": "记住上一页最后记录的游标值，下一页从这个值之后开始", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "描述游标记录思想"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "游标分页的限制？", "answer_type": "text", "answer": {"text": "无法跳页，只能顺序翻页", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到无法跳页"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么LIMIT offset, size在offset很大时慢？", "answer_type": "text", "answer": {"text": "MySQL实现：扫描offset+size行→排序→跳过offset行→返回size行。offset越大扫描越多。", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述扫描流程"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "游标分页为什么快？", "answer_type": "text", "answer": {"text": "通过游标定位直接扫描目标行，扫描行数≈返回行数，无filesort", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释扫描行数减少"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "游标分页的限制是什么？", "answer_type": "text", "answer": {"text": "无法跳页；需记住上一页游标值；游标值可能变化（数据更新）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个限制"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "什么时候传统分页是可接受的？", "answer_type": "text", "answer": {"text": "数据量小（几千行）；页码小（前100页）；用户不会翻太深", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出合理场景"}}
+  ]
+}

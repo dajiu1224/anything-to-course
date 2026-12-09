@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M5", "lesson": "L2",
+    "type": "lesson", "title": "GTID故障切换",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "主库宕机需要将从库提升为主库。如何确定哪个从库最新？GTID切换步骤？如何保证数据零丢失？", "answer_type": "text", "answer": {"text": "确定最新：比较Executed_Gtid_Set，范围最大的是最新。步骤：确认状态→STOP REPLICA; RESET REPLICA ALL→其他从库指向新主库→验证一致性。零丢失：半同步复制；MHA/Orchestrator自动切换。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述GTID比较和切换步骤"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "GTID复制相比传统位点复制的优势？切换关键步骤？如何验证一致性？", "answer_type": "text", "answer": {"text": "优势：自动定位（无需手动算位点）、自动故障转移、去重。步骤：确认从库状态→提升为主库→其他从库指向新主库→验证。验证：比较GTID集合；检查Seconds_Behind_Source=0；手动抽样查询。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述优势及步骤"}},
+    {"id": "F1", "type": "completion", "title": "Completion Task 切换步骤填空", "prompt": "GTID故障切换步骤：1.______（确认从库数据状态）2.______（提升从库为主库）3.______（其他从库指向新主库）4.______（验证数据一致性）", "answer_type": "text", "answer": {"text": "1.STOP REPLICA IO_THREAD; SHOW REPLICA STATUS\\G；2.STOP REPLICA; RESET REPLICA ALL; RESET MASTER；3.CHANGE MASTER TO MASTER_AUTO_POSITION=1; START REPLICA；4.SHOW MASTER/REPLICA STATUS验证", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "正确填写4个步骤"}},
+    {"id": "I1", "type": "independent", "title": "独立任务 多从库切换", "prompt": "主库宕机，从库1(1-100)、从库2(1-95)、从库3(1-100)。哪个最新？如何选择新主库？切换步骤？", "answer_type": "text", "answer": {"text": "从库1和从库3都是最新（GTID范围最大1-100）。选择原则：GTID范围最大、延迟最小、网络好。推荐从库1（假设网络更好）。步骤：确认从库1状态→提升为主库→从库2和从库3分别指向新主库（CHANGE MASTER TO MASTER_AUTO_POSITION=1）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确识别最新从库并描述切换"}},
+    {"id": "R1", "type": "retry", "title": "Retry 级联复制故障", "prompt": "主库→从库1→从库2/3级联，主库宕机从库1提升为主库。从库2/3需要做什么？级联切换难点？", "answer_type": "text", "answer": {"text": "从库2/3：STOP REPLICA; CHANGE MASTER TO新主库(从库1); START REPLICA。难点：级联依赖需逐个切换；数据一致性需确保同步完成；应用配置更新。优化：Orchestrator自动切换；半同步复制；MHA。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述从库操作和难点"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "GTID切换相比位点切换的优势？", "answer_type": "text", "answer": {"text": "自动定位，无需手动计算位点", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到自动定位"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "如何确定最新的从库？", "answer_type": "text", "answer": {"text": "比较Executed_Gtid_Set，范围最大的是最新的", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答GTID比较"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "GTID切换的关键步骤？", "answer_type": "text", "answer": {"text": "确认状态→提升主库→指向新主库→验证一致性", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "描述4步骤"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "GTID相比位点复制的优势？", "answer_type": "text", "answer": {"text": "自动定位；自动故障转移；避免重复执行（去重机制）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提2个优势"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "如何确定最新的从库？", "answer_type": "text", "answer": {"text": "比较Executed_Gtid_Set；比较Retrieved_Gtid_Set和Executed_Gtid_Set；查看Seconds_Behind_Source", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个方法"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "GTID切换的关键步骤？", "answer_type": "text", "answer": {"text": "确认从库状态；提升从库为主库；其他从库指向新主库；验证数据一致性", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述4步骤"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "如何保证数据零丢失？", "answer_type": "text", "answer": {"text": "半同步复制（至少一个从库确认）；确保所有从库同步完成；MHA或Orchestrator自动故障转移", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个方案"}}
+  ]
+}

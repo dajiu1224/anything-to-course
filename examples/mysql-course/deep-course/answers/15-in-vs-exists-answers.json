@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M1", "lesson": "L5",
+    "type": "lesson", "title": "IN vs EXISTS",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "IN vs EXISTS查找有订单的用户，哪个更快？有例外吗？", "answer_type": "text", "answer": {"text": "子查询结果集小时IN快；主查询结果集小时EXISTS快；大表对大表EXISTS更稳定。例外：子查询有NULL时EXISTS不受影响，IN可能结果不完整。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少说出1个场景"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "IN和EXISTS的执行流程有什么区别？", "answer_type": "text", "answer": {"text": "IN：子查询先执行，获取结果集，主查询使用IN条件。EXISTS：主查询先执行，对每行检查子查询是否有匹配。", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述执行顺序"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 推荐方案", "table": {"headers": ["场景", "推荐方案", "原因"], "rows": [{"cells": ["子查询结果集小(<100行)", "______", "______"]}, {"cells": ["主查询结果集小(<1000行)", "______", "______"]}, {"cells": ["两表都很大(>10万行)", "______", "______"]}, {"cells": ["子查询可能返回NULL", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "IN", "validated": true}, {"row": 1, "col": 2, "answer": "子查询结果集小，IN实现高效", "validated": true}, {"row": 2, "col": 1, "answer": "EXISTS", "validated": true}, {"row": 2, "col": 2, "answer": "主查询驱动，数据量可控", "validated": true}, {"row": 3, "col": 1, "answer": "EXISTS", "validated": true}, {"row": 3, "col": 2, "answer": "IN可能因结果集过大导致内存问题", "validated": true}, {"row": 4, "col": 1, "answer": "EXISTS", "validated": true}, {"row": 4, "col": 2, "answer": "NULL不会影响EXISTS的判断", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 2024年活跃用户查询", "prompt": "对比IN和EXISTS查询2024年有订单的status=1用户，哪个更优？如何进一步优化？", "answer_type": "text", "answer": {"text": "EXISTS更优：主查询status=1过滤后只有10000行，每行通过idx_user索引查找orders。进一步：orders添加idx_user_created(user_id, created_at)。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "选择EXISTS并给出理由"}},
+    {"id": "R1", "type": "retry", "title": "Retry 大表子查询", "prompt": "users 100万 IN子查询orders 500万，可能遇到什么问题？如何优化？", "answer_type": "text", "answer": {"text": "子查询返回大量结果，内存不足。优化：改用EXISTS；或改写为JOIN；或分批处理。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提出至少1个优化方案"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "IN和EXISTS的执行顺序区别？", "answer_type": "text", "answer": {"text": "IN子查询先执行，EXISTS主查询先执行", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确描述执行顺序"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "NULL值对IN的影响？", "answer_type": "text", "answer": {"text": "NULL不匹配，导致结果不完整", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到NULL不匹配"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "为什么EXISTS可以利用索引？", "answer_type": "text", "answer": {"text": "相关子查询使用user_id = users.id的索引", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到相关子查询"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么EXISTS通常比IN稳定？", "answer_type": "text", "answer": {"text": "EXISTS是主查询驱动，数据量可控；IN的子查询结果集可能很大", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释主查询驱动"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "NULL值对IN有什么影响？", "answer_type": "text", "answer": {"text": "id = NULL返回UNKNOWN而非FALSE，IN条件对包含NULL的列表可能不返回预期结果", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释UNKNOWN行为"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "什么时候IN更快？", "answer_type": "text", "answer": {"text": "子查询结果集很小（几十行）；主查询很大但IN列有索引", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述子查询结果集小的场景"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "为什么EXISTS可以利用索引？", "answer_type": "text", "answer": {"text": "EXISTS的子查询是相关子查询，使用外查询的列user_id=users.id，可利用orders表的idx_user索引", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释相关子查询利用索引"}}
+  ]
+}

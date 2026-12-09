@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M5", "lesson": "L1",
+    "type": "lesson", "title": "主从复制原理",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "主从延迟5秒，原因可能是什么？如何诊断？如何解决？", "answer_type": "text", "answer": {"text": "原因：网络延迟；从库配置低；大事务；SQL线程单线程回放。诊断：SHOW REPLICA STATUS查Seconds_Behind_Source；比较GTID集合。解决：并行复制；优化大事务；从库加配置", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少描述1个原因和解决方案"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "主从复制的基本原理是什么？GTID相比传统位点复制有什么优势？", "answer_type": "text", "answer": {"text": "原理：主库binlog→dump线程→从库IO线程→relay log→SQL线程重放。GTID优势：自动定位、自动故障转移、避免重复执行。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述三线程流程"}},
+    {"id": "F1", "type": "completion", "title": "Completion Task 三线程填空", "prompt": "主从复制关键线程：1.主库______线程；2.从库______线程（接收）；3.从库______线程（重放）。GTID格式：______:______", "answer_type": "text", "answer": {"text": "1.dump；2.I/O；3.SQL。GTID：source_id:transaction_id", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "正确填写线程名和GTID格式"}},
+    {"id": "I1", "type": "independent", "title": "独立任务 主从切换方案", "prompt": "主库宕机，将从库提升为主库的步骤？如何保证数据不丢失？切换后如何恢复原主库？", "answer_type": "code", "answer": {"text": "1.确认从库数据完整（SHOW REPLICA STATUS，Seconds_Behind_Source=0）；2.STOP REPLICA; RESET REPLICA ALL；3.其他从库指向新主库；4.更新应用配置。保证不丢失：半同步复制。恢复原主库：作为新从库，CHANGE MASTER TO新主库。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述完整切换步骤"}},
+    {"id": "R1", "type": "retry", "title": "Retry 多从库配置", "prompt": "一主多从如何配置？如何保证所有从库数据一致？如何处理从库延迟？", "answer_type": "text", "answer": {"text": "配置：每个从库server-id不同，各自CHANGE MASTER TO。保证一致：GTID模式（自动去重）；半同步复制。处理延迟：并行复制（replica_parallel_workers）；监控告警。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少回答2个问题"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "GTID的优势？", "answer_type": "text", "answer": {"text": "自动定位、自动故障转移", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个优势"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "半同步复制和异步复制的区别？", "answer_type": "text", "answer": {"text": "是否等待从库确认", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到确认机制"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "诊断主从延迟的命令？", "answer_type": "text", "answer": {"text": "SHOW REPLICA STATUS", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么从库需要relay log？", "answer_type": "text", "answer": {"text": "解耦I/O和SQL线程；支持断点续传；避免主库dump线程阻塞", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个原因"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "GTID如何避免重复执行？", "answer_type": "text", "answer": {"text": "从库记录已执行的GTID集合，主库推送差集，已执行的不会再次推送", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释差集机制"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "半同步复制的性能影响？", "answer_type": "text", "answer": {"text": "增加网络RTT；主库需等待从库确认；性能下降约10-20%", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述网络RTT影响"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "如何诊断主从延迟？", "answer_type": "text", "answer": {"text": "Seconds_Behind_Source；比较主从GTID集合；查看relay log积压情况", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个诊断方法"}}
+  ]
+}

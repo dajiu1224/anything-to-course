@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M2", "lesson": "L3",
+    "type": "lesson", "title": "锁机制",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "为什么产生死锁？MySQL如何检测死锁？如何避免？", "answer_type": "text", "answer": {"text": "产生：Session1锁id=1等id=2，Session2锁id=2等id=1，循环等待。检测：wait-for图检测循环，回滚代价小的事务。避免：按固定顺序锁定、减小事务、乐观锁。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述循环等待并给出预防方案"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "行锁是加在数据行上还是索引项上？", "answer_type": "text", "answer": {"text": "索引项上。InnoDB通过索引组织数据，行锁加在索引项上", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答索引项"}},
+    {"id": "P3", "type": "prediction", "title": "Learner Attempt 2", "prompt": "Next-key Lock是什么？什么情况下行锁升级为表锁？", "answer_type": "text", "answer": {"text": "Next-key Lock=行锁+间隙锁。无索引更新时全表扫描，每行加锁，等效表锁", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确解释Next-key和升级条件"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 锁类型表格", "table": {"headers": ["锁类型", "阻塞读", "阻塞写"], "rows": [{"cells": ["S（共享锁）", "______", "______"]}, {"cells": ["X（排他锁）", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "否", "validated": true}, {"row": 1, "col": 2, "answer": "是", "validated": true}, {"row": 2, "col": 1, "answer": "是", "validated": true}, {"row": 2, "col": 2, "answer": "是", "validated": true}]}},
+    {"id": "F2", "type": "completion", "title": "Next-key Lock 组成填空", "prompt": "Next-key Lock = ____ + ____", "answer_type": "text", "answer": {"text": "行锁 + 间隙锁", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确填写行锁和间隙锁"}},
+    {"id": "I1", "type": "independent", "title": "独立任务 避免死锁的扣减方案", "prompt": "设计避免死锁的库存扣减方案并解释原理", "answer_type": "code", "answer": {"text": "方案1按固定顺序锁定（id升序）。方案2乐观锁（version字段，UPDATE...WHERE version=0）。方案3单条UPDATE快速提交。原理：固定顺序消除循环等待；乐观锁无锁等待；小事务减少持锁时间", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出方案并解释避免死锁原因"}},
+    {"id": "R1", "type": "retry", "title": "Retry 订单批量加锁", "prompt": "UPDATE orders SET status='SHIPPED' WHERE user_id=100 AND status='PAID'，user_id=100有1000条记录，加多少锁？如何减少冲突？", "answer_type": "text", "answer": {"text": "1000把X锁（联合索引项上的行锁/临键锁）。减少：缩小事务范围、提前过滤、乐观锁、降低隔离级别", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确回答1000并给出优化"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "行锁加在什么上？", "answer_type": "text", "answer": {"text": "索引项上", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "间隙锁解决什么问题？", "answer_type": "text", "answer": {"text": "幻读", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "无索引更新为什么性能差？", "answer_type": "text", "answer": {"text": "全表扫描，大量行锁", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到全表扫描和行锁"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么行锁加在索引项上？", "answer_type": "text", "answer": {"text": "InnoDB通过索引组织数据，行锁加在索引项上，通过索引定位数据行", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释索引组织数据"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "为什么RR下间隙锁能解决幻读？", "answer_type": "text", "answer": {"text": "锁住索引间隙，阻止在间隙插入新记录，保证范围查询结果一致", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释阻止插入"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "无索引更新为什么性能差？", "answer_type": "text", "answer": {"text": "全表扫描，每行加行锁，大量IO和锁争用", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释全表扫描加锁"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "如何避免死锁？", "answer_type": "text", "answer": {"text": "按固定顺序锁定资源；减小事务范围；使用乐观锁", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个方法"}}
+  ]
+}

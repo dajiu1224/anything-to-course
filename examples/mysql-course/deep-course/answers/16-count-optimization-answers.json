@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M1", "lesson": "L6",
+    "type": "lesson", "title": "COUNT优化",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Learner Attempt 1", "prompt": "COUNT(*)、COUNT(1)、COUNT(字段)有什么区别？", "answer_type": "text", "answer": {"text": "COUNT(*)统计所有行，InnoDB优化使用最小索引扫描；COUNT(1)与COUNT(*)相同；COUNT(字段)统计非NULL行，必须读取字段值", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "区分行数统计与非NULL统计"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 2", "prompt": "COUNT(DISTINCT)的执行原理？", "answer_type": "text", "answer": {"text": "扫描索引→对每个值去重→统计去重后数量。需要临时表或内存去重，数据量大时性能差", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述去重流程"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 表格填空", "table": {"headers": ["COUNT类型", "是否使用索引", "是否需要临时表"], "rows": [{"cells": ["COUNT(*)", "______", "______"]}, {"cells": ["COUNT(字段)", "______", "______"]}, {"cells": ["COUNT(DISTINCT 字段)", "______", "______"]}, {"cells": ["COUNT(*) GROUP BY 字段", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "是", "validated": true}, {"row": 1, "col": 2, "answer": "否", "validated": true}, {"row": 2, "col": 1, "answer": "可能", "validated": true}, {"row": 2, "col": 2, "answer": "可能", "validated": true}, {"row": 3, "col": 1, "answer": "是", "validated": true}, {"row": 3, "col": 2, "answer": "是", "validated": true}, {"row": 4, "col": 1, "answer": "是", "validated": true}, {"row": 4, "col": 2, "answer": "是", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 订单状态统计", "prompt": "SELECT status, COUNT(*) GROUP BY status的性能瓶颈是什么？如何优化？", "answer_type": "text", "answer": {"text": "瓶颈：临时表分组、filesort排序、全索引扫描。优化：status加索引；预聚合汇总表；限制时间范围", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提出索引或汇总表方案"}},
+    {"id": "R1", "type": "retry", "title": "Retry 大表DISTINCT COUNT", "prompt": "orders 1000万行，COUNT(DISTINCT user_id)为什么慢？如何优化？", "answer_type": "text", "answer": {"text": "慢：临时表去重100万个user_id、可能用磁盘临时表、全索引扫描1000万行。优化：汇总表、近似计数、分批处理", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "解释去重成本并给出方案"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "COUNT(*)和COUNT(字段)的区别？", "answer_type": "text", "answer": {"text": "COUNT(*)统计所有行，COUNT(字段)统计非NULL行", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确区分"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "COUNT(DISTINCT)为什么慢？", "answer_type": "text", "answer": {"text": "需要临时表或内存去重", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到去重机制"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "GROUP BY COUNT的优化方法？", "answer_type": "text", "answer": {"text": "确保字段有索引，使用子查询分页，使用汇总表", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个方法"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么COUNT(*)比COUNT(字段)快？", "answer_type": "text", "answer": {"text": "COUNT(*)可使用最小索引扫描；COUNT(字段)需读取字段值判断NULL", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释NULL判断成本"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "COUNT(DISTINCT)为什么慢？", "answer_type": "text", "answer": {"text": "需要临时表或内存去重，数据量大时性能差", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释去重开销"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "GROUP BY COUNT的优化方法？", "answer_type": "text", "answer": {"text": "确保GROUP BY字段有索引；子查询分页；汇总表", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个方法"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "什么时候使用汇总表？", "answer_type": "text", "answer": {"text": "查询频繁、数据量大、可以接受延迟的场景", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述适用场景"}}
+  ]
+}

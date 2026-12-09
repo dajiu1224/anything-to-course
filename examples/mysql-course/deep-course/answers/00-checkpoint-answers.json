@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M0", "lesson": "L99",
+    "type": "checkpoint", "title": "模块0索引基础检查点",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 15
+  },
+  "questions": [
+    {"id": "FR1", "type": "free-recall", "title": "自由回忆1", "prompt": "B+Tree的3个结构特征", "answer_type": "text", "answer": {"text": "1.所有数据存在叶子节点；2.非叶子节点只存索引项（键值+指针）；3.叶子节点双向链表，支持顺序扫描", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "答出2个以上"}},
+    {"id": "FR2", "type": "free-recall", "title": "自由回忆2", "prompt": "聚簇索引vs二级索引的差异", "answer_type": "text", "answer": {"text": "聚簇：叶子节点存完整行；二级：叶子节点存索引值+主键，需要回表", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确区分两者"}},
+    {"id": "FR3", "type": "free-recall", "title": "自由回忆3", "prompt": "EXPLAIN关键列的含义", "answer_type": "text", "answer": {"text": "type（执行类型）；key（使用的索引）；rows（估算扫描行数）；Extra（Using index/Using where等）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "答出3个以上"}},
+    {"id": "MC1", "type": "multiple-choice", "title": "选择题1", "prompt": "SELECT name, age FROM employees WHERE name='LiLei' AND age=22，EXPLAIN显示type:ref, Extra:Using index，说明什么？", "answer_type": "text", "options": ["A. 全表扫描，用了临时表", "B. 覆盖索引，无需回表", "C. 索引下推，减少回表", "D. 范围扫描，需要filesort"], "answer": {"text": "B", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确答案B"}},
+    {"id": "MC2", "type": "multiple-choice", "title": "选择题2", "prompt": "LIKE '%Zhang%'无法使用索引的原因？", "answer_type": "text", "options": ["A. LIKE不支持索引", "B. %前缀无法确定起点", "C. Zhang选择性太低", "D. LIKE只能用全文索引"], "answer": {"text": "B", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确答案B"}},
+    {"id": "MC3", "type": "multiple-choice", "title": "选择题3", "prompt": "ORDER BY created_at DESC，索引idx_user_status(user_id, status)能优化排序吗？", "answer_type": "text", "options": ["A. 能，user_id有序", "B. 不能，created_at不在索引中，需要filesort", "C. 能，MySQL8.0自动优化", "D. 取决于数据量"], "answer": {"text": "B", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确答案B"}},
+    {"id": "FT1", "type": "fill-table", "title": "对比填表 覆盖索引vs ICP", "table": {"headers": ["特性", "覆盖索引", "索引下推(ICP)"], "rows": [{"cells": ["是否回表", "______", "______"]}, {"cells": ["条件", "______", "______"]}, {"cells": ["Extra显示", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "不回表", "validated": true}, {"row": 1, "col": 2, "answer": "减少回表", "validated": true}, {"row": 2, "col": 1, "answer": "SELECT字段都在索引中", "validated": true}, {"row": 2, "col": 2, "answer": "WHERE条件字段在索引中", "validated": true}, {"row": 3, "col": 1, "answer": "Using index", "validated": true}, {"row": 3, "col": 2, "answer": "Using index condition", "validated": true}]}},
+    {"id": "FA1", "type": "flow-analysis", "title": "场景分析 深分页", "prompt": "LIMIT 1000000, 10为什么慢？至少2种优化方案", "answer_type": "text", "answer": {"text": "慢：扫描并跳过100万行。方案1：游标分页（WHERE id > 上一页最后id LIMIT 10）。方案2：子查询（INNER JOIN子查询id后回表）。方案3：限制最大页码。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述慢查询原因+2个方案"}},
+    {"id": "FA2", "type": "flow-analysis", "title": "场景分析 还需优化吗", "prompt": "EXPLAIN显示type:ref, rows:10000, Extra:Using where，查询还需优化吗？", "answer_type": "text", "answer": {"text": "需要。rows:10000表示扫描1万行，Using where表示需要回表。优化：覆盖索引避免回表；确认统计信息准确", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别回表问题"}},
+    {"id": "D1", "type": "design", "title": "综合设计", "prompt": "为SELECT id, name, email FROM users WHERE name LIKE 'Zhang%' / WHERE city='Beijing' AND status=1 / WHERE name LIKE 'Zhang%' AND city='Beijing' AND status=1设计覆盖索引", "answer_type": "code", "answer": {"text": "查询1：INDEX(name, email, id)。查询2：INDEX(city, status, email, id, name)。查询3：INDEX(city, name, status, email, id)。折中：用查询3的索引，查询2可能需要额外索引。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "每个索引包含必要字段"}}
+  ]
+}

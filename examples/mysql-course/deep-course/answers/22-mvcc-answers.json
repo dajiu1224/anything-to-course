@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M2", "lesson": "L2",
+    "type": "lesson", "title": "MVCC多版本并发控制",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "RR隔离级别下，t5的查询结果是原值还是新值？为什么？RC呢？", "answer_type": "text", "answer": {"text": "RR：原值（事务开始时创建Read View，快照不更新）。RC：新值（每次查询创建新Read View）", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确区分RR和RC的快照时机"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "MVCC的全称是什么？通过什么实现版本链？", "answer_type": "text", "answer": {"text": "Multi-Version Concurrency Control。通过Undo Log实现版本链，DB_ROLL_PTR指向前一版本", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答MVCC和Undo Log"}},
+    {"id": "P3", "type": "prediction", "title": "Learner Attempt 2", "prompt": "快照读和当前读的区别？", "answer_type": "text", "answer": {"text": "快照读（普通SELECT）：不加锁，使用Read View。当前读（FOR UPDATE/INSERT/UPDATE/DELETE）：加锁，读最新数据", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确区分加锁行为"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 读类型表格", "table": {"headers": ["读类型", "是否加锁", "使用Read View"], "rows": [{"cells": ["SELECT", "______", "______"]}, {"cells": ["SELECT FOR UPDATE", "______", "______"]}, {"cells": ["INSERT", "______", "______"]}, {"cells": ["UPDATE", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "否", "validated": true}, {"row": 1, "col": 2, "answer": "是", "validated": true}, {"row": 2, "col": 1, "answer": "是", "validated": true}, {"row": 2, "col": 2, "answer": "否", "validated": true}, {"row": 3, "col": 1, "answer": "是", "validated": true}, {"row": 3, "col": 2, "answer": "否", "validated": true}, {"row": 4, "col": 1, "answer": "是", "validated": true}, {"row": 4, "col": 2, "answer": "否", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 锁分析", "prompt": "解释SELECT不加锁的原因；SELECT FOR UPDATE加锁的原因；版本链如何存储旧数据", "answer_type": "text", "answer": {"text": "SELECT不加锁：MVCC通过版本链读取历史数据。FOR UPDATE加锁：悲观锁场景需读最新数据并排他。版本链：每次UPDATE将旧值写入undo log，DB_ROLL_PTR串联", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确解释每个场景"}},
+    {"id": "R1", "type": "retry", "title": "Retry 并发更新覆盖", "prompt": "Session1 UPDATE后，最终v的值是多少？如何避免覆盖更新？", "answer_type": "text", "answer": {"text": "最终v=2（Session2 v=1，Session1基于原始值+1=2，覆盖了Session2）。避免：乐观锁WHERE v=0；FOR UPDATE悲观锁。", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确计算最终值并给出避免方案"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "MVCC全称是什么？", "answer_type": "text", "answer": {"text": "Multi-Version Concurrency Control", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "快照读和当前读的区别？", "answer_type": "text", "answer": {"text": "是否加锁，是否使用Read View", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到加锁和Read View区别"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "RR隔离级别下，事务内多次SELECT结果一致吗？", "answer_type": "text", "answer": {"text": "一致", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "回答一致"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么MVCC能避免读写冲突？", "answer_type": "text", "answer": {"text": "读操作读取历史版本（快照），写操作创建新版本，两者不互相阻塞", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释版本隔离机制"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "RR下UPDATE后为什么能读到新数据？", "answer_type": "text", "answer": {"text": "UPDATE是当前读，读取最新数据并更新，之后SELECT如果是当前读也能看到", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "解释当前读行为"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "Undo Log的作用是什么？", "answer_type": "text", "answer": {"text": "回滚事务；实现MVCC版本链；支持事务原子性", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提回滚和MVCC两个作用"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "为什么SELECT FOR UPDATE是当前读？", "answer_type": "text", "answer": {"text": "需要加排他锁，必须基于最新数据，确保锁的正确性，不能读旧版本", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释锁需要最新数据"}}
+  ]
+}

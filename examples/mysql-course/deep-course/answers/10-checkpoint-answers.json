@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M1", "lesson": "L99",
+    "type": "checkpoint", "title": "模块1索引优化检查点",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 15
+  },
+  "questions": [
+    {"id": "FR1", "type": "free-recall", "title": "自由回忆1", "prompt": "覆盖索引定义及优势", "answer_type": "text", "answer": {"text": "索引包含查询所需所有字段，无需回表。优势：减少IO，性能高3-10倍", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确描述定义"}},
+    {"id": "FR2", "type": "free-recall", "title": "自由回忆2", "prompt": "ICP工作原理", "answer_type": "text", "answer": {"text": "在索引层过滤WHERE条件，只对满足条件的记录回表，只能用于二级索引", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述索引层过滤"}},
+    {"id": "FR3", "type": "free-recall", "title": "自由回忆3", "prompt": "游标分页核心思想", "answer_type": "text", "answer": {"text": "记住上一页最后记录的游标值，下一页从这个值之后开始", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述游标定位"}},
+    {"id": "FR4", "type": "free-recall", "title": "自由回忆4", "prompt": "NLJ vs BNL的区别", "answer_type": "text", "answer": {"text": "NLJ：嵌套循环，被驱动表索引查找。BNL：块嵌套循环，驱动表加载到join buffer", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述两种算法"}},
+    {"id": "FR5", "type": "free-recall", "title": "自由回忆5", "prompt": "IN vs EXISTS的选择原则", "answer_type": "text", "answer": {"text": "IN：小表驱动大表，子查询先执行。EXISTS：主查询驱动，每行检查子查询是否存在", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述选择原则"}},
+    {"id": "FA1", "type": "flow-analysis", "title": "覆盖索引分析", "prompt": "idx_category_price(category, price)不含name，SELECT name需要回表，如何设计覆盖索引？", "answer_type": "code", "answer": {"text": "INDEX idx_cover (category, price, name, id)。name必须在索引中才能避免回表", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "索引包含name字段"}},
+    {"id": "FA2", "type": "flow-analysis", "title": "分页优化", "prompt": "LIMIT 500000, 10为什么慢？两种优化方案？", "answer_type": "text", "answer": {"text": "扫描并跳过50万行。方案1：游标分页（WHERE id > 上一页最后id）。方案2：子查询（INNER JOIN子查询id后回表）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出游标或子查询方案"}},
+    {"id": "FA3", "type": "flow-analysis", "title": "JOIN驱动表选择", "prompt": "users JOIN orders WHERE u.name='Zhang'，哪个表是驱动表？性能如何？", "answer_type": "text", "answer": {"text": "users是驱动表（有过滤条件name='Zhang'，行数少）。users过滤后10行，NLJ执行10次索引查找orders，性能好", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别users为驱动表"}},
+    {"id": "FA4", "type": "flow-analysis", "title": "ICP分析", "prompt": "idx(name, age, city)，查询name LIKE 'Zhang%' AND age=25 AND city='Beijing'，ICP能优化哪些字段？", "answer_type": "text", "answer": {"text": "age和city在索引中可用ICP过滤。LIKE '%Zhang%'是后缀匹配的话无法用（但'Zhang%'前缀可以）。SELECT name,age,city时是覆盖索引", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别索引内字段可用ICP"}},
+    {"id": "D1", "type": "design", "title": "综合设计", "prompt": "IN vs EXISTS对比users JOIN orders查有订单用户，如何验证哪个更优？", "answer_type": "code", "answer": {"text": "使用EXPLAIN对比两个查询的执行计划；SQL_NO_CACHE对比执行时间；查看EXISTS是否利用idx_user索引", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出EXPLAIN或执行时间对比"}}
+  ]
+}

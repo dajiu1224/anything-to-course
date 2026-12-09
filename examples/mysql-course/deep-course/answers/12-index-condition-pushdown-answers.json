@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程",
+    "module": "M1",
+    "lesson": "L2",
+    "type": "lesson",
+    "title": "索引下推(ICP)",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "加了联合索引idx_name_age_city但查询仍慢，Using index condition是什么？如何进一步优化？", "answer_type": "text", "answer": {"text": "Using index condition=ICP已生效，在索引层过滤，但SELECT *仍需回表。进一步优化：只查询需要字段（覆盖索引）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别回表是关键问题"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "没有ICP时，name LIKE 'Li%' AND age=22查询怎么做？", "answer_type": "text", "answer": {"text": "扫描索引找所有name LIKE 'Li%'的记录→提取所有主键→全部回表→在server层过滤age=22", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述server层过滤流程"}},
+    {"id": "P3", "type": "prediction", "title": "Learner Attempt 2", "prompt": "有ICP后，查询怎么做？", "answer_type": "text", "answer": {"text": "扫描索引找name LIKE 'Li%'的记录→在索引层过滤age=22→只有满足条件的才回表（回表次数大幅减少）", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述在索引层过滤"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 填空", "table": {"headers": ["问题", "答案"], "rows": [{"cells": ["ICP能用在哪个字段上？", "______"]}, {"cells": ["不能用在哪个字段上？为什么？", "______"]}, {"cells": ["Extra会显示什么？", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "status", "validated": true}, {"row": 2, "col": 1, "answer": "created_at（范围查询后有序性被打断）", "validated": true}, {"row": 3, "col": 1, "answer": "Using index condition", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 ICP分析", "prompt": "对于category='手机' AND brand LIKE 'Xiaomi%' AND price BETWEEN 1000 AND 5000 AND stock>0，索引idx_category_brand_price能用哪些字段？ICP能优化哪些？", "answer_type": "text", "answer": {"text": "category/brand/price都在索引中可用ICP过滤。stock不在索引中无法ICP，需回表后server层过滤。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确区分索引内外字段"}},
+    {"id": "R1", "type": "retry", "title": "Retry", "prompt": "user_id=100 AND action LIKE 'login%'，ICP能用在哪个字段？content为什么无法用ICP？改为SELECT user_id, action有什么优化？", "answer_type": "text", "answer": {"text": "user_id等值可用ICP；content不在索引中无法ICP；SELECT user_id, action是覆盖索引，完全不回表", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别覆盖索引优化"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "ICP的全称是什么？", "answer_type": "text", "answer": {"text": "Index Condition Pushdown", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "Using index condition表示什么？", "answer_type": "text", "answer": {"text": "索引下推优化", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "ICP只能用于二级索引，为什么？", "answer_type": "text", "answer": {"text": "聚簇索引叶子节点已是完整行，无需下推", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "解释聚簇索引完整行"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么ICP只能用于二级索引？", "answer_type": "text", "answer": {"text": "聚簇索引叶子节点存完整行，不需要回表，ICP没有减少回表的意义", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释聚簇索引特点"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "Using index condition和Using where的区别？", "answer_type": "text", "answer": {"text": "ICP在索引层过滤，减少回表；Using where在server层过滤，已经回表了", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确区分过滤层次"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "ICP一定比不使用ICP快吗？", "answer_type": "text", "answer": {"text": "不一定。如果过滤率低（如99%行满足条件），ICP减少的回表有限，收益不明显", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提到过滤率的影响"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "后缀匹配LIKE '%abc'为什么无法用ICP？", "answer_type": "text", "answer": {"text": "索引按值有序排列，'%abc'无法确定起始扫描点，只能全索引扫描", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释无法确定起始点"}}
+  ]
+}

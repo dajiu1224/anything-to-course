@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M3", "lesson": "L2",
+    "type": "lesson", "title": "binlog恢复",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "生产数据库误执行了DELETE大量数据，如何使用binlog恢复？恢复注意事项？如何避免误操作？", "answer_type": "text", "answer": {"text": "恢复：找误操作时间点→提取binlog→反转SQL（DELETE变INSERT）→测试库验证→生产库执行。注意：先备份当前数据；binlog必须完整。避免：权限控制（无DROP/DELETE权限）；操作审计；双人复核。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述恢复流程和预防措施"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "binlog的格式有哪些？如何使用mysqlbinlog工具？", "answer_type": "text", "answer": {"text": "STATEMENT（记录SQL语句）、ROW（记录行变化）、MIXED。mysqlbinlog用法：--start-datetime/--stop-datetime时间范围；--start-position/--stop-position位置；--verbose解析ROW格式", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确描述格式和工具"}},
+    {"id": "F1", "type": "completion", "title": "Completion Task 步骤填空", "prompt": "binlog恢复步骤：1.____（查看位置）2.____（提取内容）3.____（反转SQL）4.____（验证）5.____（执行）", "answer_type": "text", "answer": {"text": "1.SHOW MASTER STATUS；2.mysqlbinlog提取；3.反转SQL；4.测试库验证；5.生产库执行", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "正确填写5步骤"}},
+    {"id": "I1", "type": "independent", "title": "独立任务 DROP TABLE恢复方案", "prompt": "误执行DROP TABLE，设计从备份+binlog恢复数据的完整方案，以及避免再次发生的措施", "answer_type": "code", "answer": {"text": "恢复：1.找最后备份；2.恢复备份；3.提取备份时间到DROP前的binlog；4.执行增量恢复。预防：权限控制（无DROP权限）；操作审计；DDL双人复核；测试环境先验证", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出可行的恢复方案"}},
+    {"id": "R1", "type": "retry", "title": "Retry 延迟从库恢复", "prompt": "主库误删数据，从库有1小时延迟，如何恢复？如何避免延迟影响？", "answer_type": "text", "answer": {"text": "方案1：停止从库复制，从从库binlog恢复数据。方案2：从其他从库恢复。预防：监控延迟（告警>30秒）；半同步复制确保数据安全", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个可行方案"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "binlog恢复的前提条件？", "answer_type": "text", "answer": {"text": "binlog必须完整且可读", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到完整可读"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "ROW格式比STATEMENT格式的优势？", "answer_type": "text", "answer": {"text": "精确恢复，支持所有语句", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到精确恢复"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "恢复前为什么要先备份当前数据？", "answer_type": "text", "answer": {"text": "防止恢复失败导致数据完全丢失，可以回滚", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "解释安全原因"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "ROW格式比STATEMENT格式更精确的原因？", "answer_type": "text", "answer": {"text": "ROW记录每行的具体变化，不依赖SQL上下文，支持函数和存储过程", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释不依赖上下文"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "mysqlbinlog --verbose的作用？", "answer_type": "text", "answer": {"text": "解析ROW格式为可读的SQL，显示每行的变更详情，便于理解和验证", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释ROW格式解析"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "如何确保恢复正确性？", "answer_type": "text", "answer": {"text": "在测试库先验证；检查恢复SQL是否符合预期；备份当前数据后再恢复", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个验证步骤"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "恢复前备份当前数据的原因？", "answer_type": "text", "answer": {"text": "防止恢复失败导致数据完全丢失；可以回滚恢复操作；提供额外安全保障", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释防止二次丢失"}}
+  ]
+}

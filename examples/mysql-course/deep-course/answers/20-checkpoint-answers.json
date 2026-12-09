@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M2", "lesson": "L99",
+    "type": "checkpoint", "title": "模块2事务与锁检查点",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 15
+  },
+  "questions": [
+    {"id": "FR1", "type": "free-recall", "title": "自由回忆1 ACID", "prompt": "ACID四个属性的定义和实现机制", "answer_type": "text", "answer": {"text": "A原子性（Undo Log）；C一致性（约束+其他）；I隔离性（隔离级别+MVCC+锁）；D持久性（Redo Log）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "答出3个以上"}},
+    {"id": "FR2", "type": "free-recall", "title": "自由回忆2 四种隔离级别", "prompt": "四种隔离级别及各自解决的并发问题", "answer_type": "text", "answer": {"text": "RU：无保证；RC：防脏读；RR：防脏读+不可重复读（InnoDB间隙锁防幻读）；S：串行化", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确描述各隔离级别"}},
+    {"id": "FT1", "type": "fill-table", "title": "隔离级别对比表格", "table": {"headers": ["隔离级别", "脏读", "不可重复读", "幻读"], "rows": [{"cells": ["READ UNCOMMITTED", "______", "______", "______"]}, {"cells": ["READ COMMITTED", "______", "______", "______"]}, {"cells": ["REPEATABLE READ", "______", "______", "______"]}, {"cells": ["SERIALIZABLE", "______", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "可能", "validated": true}, {"row": 1, "col": 2, "answer": "可能", "validated": true}, {"row": 1, "col": 3, "answer": "可能", "validated": true}, {"row": 2, "col": 1, "answer": "不可能", "validated": true}, {"row": 2, "col": 2, "answer": "可能", "validated": true}, {"row": 2, "col": 3, "answer": "可能", "validated": true}, {"row": 3, "col": 1, "answer": "不可能", "validated": true}, {"row": 3, "col": 2, "answer": "不可能", "validated": true}, {"row": 3, "col": 3, "answer": "不可能（InnoDB间隙锁）", "validated": true}, {"row": 4, "col": 1, "answer": "不可能", "validated": true}, {"row": 4, "col": 2, "answer": "不可能", "validated": true}, {"row": 4, "col": 3, "answer": "不可能", "validated": true}]}},
+    {"id": "FA1", "type": "flow-analysis", "title": "MVCC可见性分析", "prompt": "版本v1(trx=101,Alice)、v2(trx=102,Bob)、v3(trx=103,Carol)，当前Read View: low_limit_id=104, up_limit_id=101, m_ids=[]，哪个版本可见？", "answer_type": "text", "answer": {"text": "Alice（v1,trx=101）可见：101 < up_limit_id=101不成立，改为101不在m_ids且101 < low_limit_id=104，可见。Bob和Carol的trx>=low_limit_id不可见", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确判断Alice可见"}},
+    {"id": "FA2", "type": "flow-analysis", "title": "死锁分析", "prompt": "Session1锁id=1等id=2，Session2锁id=2等id=1，为什么死锁？如何避免？", "answer_type": "text", "answer": {"text": "循环等待资源（互相持有对方需要的锁）。避免：按id升序固定顺序锁定；减小事务范围；乐观锁", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述循环等待并给出预防"}},
+    {"id": "FA3", "type": "flow-analysis", "title": "间隙锁范围", "prompt": "数据5,10,20，WHERE id BETWEEN 6 AND 15 FOR UPDATE，锁住什么范围？能插入id=8吗？", "answer_type": "text", "answer": {"text": "锁住(5,10]和(10,20]。不能插入id=8，在(5,10]间隙内", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确识别锁范围和插入结论"}},
+    {"id": "D1", "type": "design", "title": "综合设计 防超卖", "prompt": "设计防止超卖的库存扣减方案，同时保证高并发下的性能", "answer_type": "code", "answer": {"text": "悲观锁：SELECT stock...FOR UPDATE; 检查>0; UPDATE。乐观锁：UPDATE...WHERE stock>0 AND version=0; 检查影响行数。推荐乐观锁：并发高，失败重试。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出可行方案并比较"}}
+  ]
+}

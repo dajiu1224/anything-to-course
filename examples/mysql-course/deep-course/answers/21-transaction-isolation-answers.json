@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M2", "lesson": "L1",
+    "type": "lesson", "title": "事务隔离级别",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Learner Attempt 1", "prompt": "什么是原子性（Atomicity）？如何实现？", "answer_type": "text", "answer": {"text": "事务是一个原子单元，要么全部执行，要么全不执行。通过Undo Log实现，失败时回滚到事务前状态", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "提到Undo Log实现"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 2", "prompt": "RR隔离级别能解决哪些并发问题？", "answer_type": "text", "answer": {"text": "脏读（MVCC只读已提交）、不可重复读（MVCC事务内同一快照）、幻读（间隙锁）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提到3个"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 隔离级别对比", "table": {"headers": ["隔离级别", "脏读", "不可重复读", "幻读"], "rows": [{"cells": ["READ UNCOMMITTED", "______", "______", "______"]}, {"cells": ["READ COMMITTED", "______", "______", "______"]}, {"cells": ["REPEATABLE READ", "______", "______", "______"]}, {"cells": ["SERIALIZABLE", "______", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "可能", "validated": true}, {"row": 1, "col": 2, "answer": "可能", "validated": true}, {"row": 1, "col": 3, "answer": "可能", "validated": true}, {"row": 2, "col": 1, "answer": "不可能", "validated": true}, {"row": 2, "col": 2, "answer": "可能", "validated": true}, {"row": 2, "col": 3, "answer": "可能", "validated": true}, {"row": 3, "col": 1, "answer": "不可能", "validated": true}, {"row": 3, "col": 2, "answer": "不可能", "validated": true}, {"row": 3, "col": 3, "answer": "不可能（InnoDB间隙锁）", "validated": true}, {"row": 4, "col": 1, "answer": "不可能", "validated": true}, {"row": 4, "col": 2, "answer": "不可能", "validated": true}, {"row": 4, "col": 3, "answer": "不可能", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 防超卖方案", "prompt": "设计悲观锁和乐观锁两种防止超卖方案，比较优缺点", "answer_type": "code", "answer": {"text": "悲观锁：SELECT stock FROM products WHERE id=1 FOR UPDATE; 检查后UPDATE。优点：一致性好；缺点：并发低。乐观锁：UPDATE products SET stock=stock-1 WHERE id=1 AND stock>0；检查影响行数。优点：并发高；缺点：需重试。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出两种方案各的优缺点"}},
+    {"id": "R1", "type": "retry", "title": "Retry 订单状态更新", "prompt": "用SELECT FOR UPDATE防止并发修改订单状态，注意事项？如何避免死锁？", "answer_type": "text", "answer": {"text": "注意：必须在事务中；会阻塞其他事务；可能导致死锁。避免死锁：按固定顺序锁定；减小事务范围；设置锁超时。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提到死锁预防方案"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "REPEATABLE READ如何解决不可重复读？", "answer_type": "text", "answer": {"text": "MVCC（同一快照）", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到MVCC"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "SERIALIZABLE为什么很少使用？", "answer_type": "text", "answer": {"text": "性能差，并发度低", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到性能问题"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "如何防止超卖？", "answer_type": "text", "answer": {"text": "悲观锁或乐观锁", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "提到任意一种锁"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么READ UNCOMMITTED很少使用？", "answer_type": "text", "answer": {"text": "脏读导致可能基于未提交数据做业务决策，数据不一致", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释脏读危害"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "REPEATABLE READ如何解决不可重复读？", "answer_type": "text", "answer": {"text": "MVCC：事务第一次查询创建Read View，后续查询使用同一快照，不受其他事务提交影响", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述Read View机制"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "为什么SERIALIZABLE性能差？", "answer_type": "text", "answer": {"text": "所有事务串行化执行，查询也加锁，阻塞严重", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释串行化和锁阻塞"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "InnoDB默认REPEATABLE READ的理由？", "answer_type": "text", "answer": {"text": "平衡一致性与性能，通过MVCC+间隙锁解决幻读，比SERIALIZABLE性能好", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提到MVCC+间隙锁"}}
+  ]
+}

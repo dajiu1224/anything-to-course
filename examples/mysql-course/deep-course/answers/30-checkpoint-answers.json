@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M3", "lesson": "L99",
+    "type": "checkpoint", "title": "模块3InnoDB原理检查点",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 15
+  },
+  "questions": [
+    {"id": "FR1", "type": "free-recall", "title": "自由回忆1 MySQL架构", "prompt": "MySQL逻辑架构分几层？各层组件？", "answer_type": "text", "answer": {"text": "Server层：连接器、查询缓存（8.0移除）、分析器、优化器、执行器。存储引擎层：InnoDB、MyISAM等", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确分层和组件"}},
+    {"id": "FR2", "type": "free-recall", "title": "自由回忆2 三种日志", "prompt": "redo log、undo log、binlog的区别？", "answer_type": "text", "answer": {"text": "redo log：InnoDB层物理日志循环写，crash-safe。undo log：InnoDB层回滚日志，MVCC版本链。binlog：Server层逻辑日志追加写，主从复制", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确区分三种日志"}},
+    {"id": "FT1", "type": "fill-table", "title": "日志对比表格", "table": {"headers": ["特性", "redo log", "undo log", "binlog"], "rows": [{"cells": ["层级", "______", "______", "______"]}, {"cells": ["格式", "______", "______", "______"]}, {"cells": ["写入方式", "______", "______", "______"]}, {"cells": ["用途", "______", "______", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "InnoDB层", "validated": true}, {"row": 1, "col": 2, "answer": "InnoDB层", "validated": true}, {"row": 1, "col": 3, "answer": "Server层", "validated": true}, {"row": 2, "col": 1, "answer": "物理日志", "validated": true}, {"row": 2, "col": 2, "answer": "逻辑日志", "validated": true}, {"row": 2, "col": 3, "answer": "逻辑日志", "validated": true}, {"row": 3, "col": 1, "answer": "循环写", "validated": true}, {"row": 3, "col": 2, "answer": "追加写", "validated": true}, {"row": 3, "col": 3, "answer": "追加写", "validated": true}, {"row": 4, "col": 1, "answer": "crash-safe", "validated": true}, {"row": 4, "col": 2, "answer": "回滚+MVCC", "validated": true}, {"row": 4, "col": 3, "answer": "主从复制", "validated": true}]}},
+    {"id": "FA1", "type": "flow-analysis", "title": "事务提交流程", "prompt": "UPDATE accounts SET balance=2000 WHERE id=1，从事务开始到提交的完整流程？", "answer_type": "text", "answer": {"text": "连接器认证→分析器词法语法→优化器选索引→执行器调InnoDB→读页到Buffer Pool→写undo log→更新数据→写redo log→写binlog→redo log commit标记→返回成功", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述完整流程的步骤"}},
+    {"id": "FA2", "type": "flow-analysis", "title": "Buffer Pool命中率计算", "prompt": "Innodb_buffer_pool_reads=100000, read_requests=10000000，命中率是多少？健康吗？", "answer_type": "number", "answer": {"text": "命中率=1-(100000/10000000)=99%。>99%为健康", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确计算99%"}},
+    {"id": "D1", "type": "design", "title": "参数调优", "prompt": "64G内存服务器，关键参数如何配置？", "answer_type": "code", "answer": {"text": "innodb_buffer_pool_size=40G（60-70%内存）；innodb_log_file_size=512M；innodb_flush_log_at_trx_commit=1；sync_binlog=1", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "buffer pool计算正确"}}
+  ]
+}

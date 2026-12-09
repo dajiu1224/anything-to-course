@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程",
+    "module": "M1",
+    "lesson": "L1",
+    "type": "lesson",
+    "title": "覆盖索引",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {
+      "id": "P1",
+      "type": "prediction",
+      "title": "Hook分析题",
+      "prompt": "加了idx_status_age但查询SELECT name,age,email还是慢，为什么？如何让查询完全不回表？",
+      "answer_type": "text",
+      "answer": {
+        "text": "加了索引但SELECT字段name/email不在索引中，仍需回表。要完全不回表，需覆盖索引：INDEX(status,age,name,email,id)。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "识别回表是关键问题，并给出覆盖索引方案"}
+    },
+    {
+      "id": "P2",
+      "type": "prediction",
+      "title": "Learner Attempt 1",
+      "prompt": "当前idx_category能加速SELECT name, price FROM products WHERE category='Electronics'吗？需要回表吗？",
+      "answer_type": "text",
+      "answer": {
+        "text": "能加速（过滤category），但需要回表（name和price不在索引中）",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "正确回答能加速且需回表"}
+    },
+    {
+      "id": "P3",
+      "type": "prediction",
+      "title": "Learner Attempt 2",
+      "prompt": "如何设计索引让上述查询完全不回表？",
+      "answer_type": "code",
+      "answer": {
+        "text": "```sql\nINDEX idx_category_name_price (category, name, price)\n```",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": false, "rubric": "索引必须包含category、name、price三个字段"}
+    },
+    {
+      "id": "F1",
+      "type": "fill-table",
+      "title": "Completion Task 覆盖索引判断",
+      "table": {
+        "headers": ["问题", "答案"],
+        "rows": [
+          {"cells": ["当前索引idx_status是覆盖索引吗？", "______"]},
+          {"cells": ["理由", "______"]},
+          {"cells": ["覆盖索引设计（索引名 + 字段）", "______"]},
+          {"cells": ["email字段能用LIKE 'a%'优化吗？", "______"]}
+        ]
+      },
+      "answer": {
+        "cells": [
+          {"row": 1, "col": 1, "answer": "否", "validated": true},
+          {"row": 2, "col": 1, "answer": "SELECT字段id,name,email不在索引中", "validated": true},
+          {"row": 3, "col": 1, "answer": "INDEX idx_status_id_name_email (status, id, name, email)", "validated": true},
+          {"row": 4, "col": 1, "answer": "是（前缀匹配可用）", "validated": true}
+        ]
+      }
+    },
+    {
+      "id": "I1",
+      "type": "independent",
+      "title": "独立任务 双查询覆盖索引设计",
+      "prompt": "为查询1(category='手机' AND price BETWEEN 1000 AND 5000 ORDER BY price)和查询2(brand='Apple' AND score>4.5 ORDER BY score DESC)分别设计覆盖索引",
+      "answer_type": "code",
+      "answer": {
+        "text": "查询1：INDEX idx_cat_price_id_name (category, price, id, name)。查询2：INDEX idx_brand_score_id_name (brand, score, id, name)。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "每个索引包含等值字段+范围字段+SELECT字段"}
+    },
+    {
+      "id": "R1",
+      "type": "retry",
+      "title": "Retry 变形练习",
+      "prompt": "对于GROUP BY user_id查询，idx_user_time (user_id, login_time)能用覆盖索引吗？",
+      "answer_type": "text",
+      "answer": {
+        "text": "可以。user_id在索引最前，GROUP BY可利用有序性，COUNT(*)用覆盖索引，无需临时表排序。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "指出GROUP BY利用索引有序性"}
+    },
+    {
+      "id": "E1",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 1",
+      "prompt": "覆盖索引的定义是什么？",
+      "answer_type": "text",
+      "answer": {"text": "索引包含查询所有字段，无需回表", "format": "plain", "validated": true},
+      "scoring": {"partial": false, "rubric": "准确描述覆盖索引"}
+    },
+    {
+      "id": "E2",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 2",
+      "prompt": "Extra: Using index表示什么？",
+      "answer_type": "text",
+      "answer": {"text": "覆盖索引扫描", "format": "plain", "validated": true},
+      "scoring": {"partial": false, "rubric": "回答覆盖索引扫描"}
+    },
+    {
+      "id": "E3",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 3",
+      "prompt": "SELECT * 能用覆盖索引吗？为什么？",
+      "answer_type": "text",
+      "answer": {"text": "一般不能，字段太多且TEXT/BLOB无法放入二级索引", "format": "plain", "validated": true},
+      "scoring": {"partial": true, "rubric": "提到字段太多或类型限制"}
+    },
+    {
+      "id": "S1",
+      "type": "self-explanation",
+      "title": "Self-explanation 1",
+      "prompt": "为什么覆盖索引能避免回表？",
+      "answer_type": "text",
+      "answer": {"text": "二级索引叶子节点存储索引字段值+主键。如果SELECT的所有字段都在索引中，直接从叶子节点返回，无需再查主键索引。", "format": "markdown", "validated": true},
+      "scoring": {"partial": false, "rubric": "解释叶子节点存储内容"}
+    },
+    {
+      "id": "S2",
+      "type": "self-explanation",
+      "title": "Self-explanation 2",
+      "prompt": "SELECT * 为什么不适合覆盖索引？",
+      "answer_type": "text",
+      "answer": {"text": "字段太多导致索引极大；TEXT/BLOB无法放入二级索引；索引维护成本过高", "format": "markdown", "validated": true},
+      "scoring": {"partial": true, "rubric": "至少提到字段太多或类型限制"}
+    },
+    {
+      "id": "S3",
+      "type": "self-explanation",
+      "title": "Self-explanation 3",
+      "prompt": "覆盖索引的代价是什么？",
+      "answer_type": "text",
+      "answer": {"text": "占用更多磁盘空间；写入时更新更多索引；过多索引导致优化器选择困难", "format": "markdown", "validated": true},
+      "scoring": {"partial": true, "rubric": "提到存储或写入代价"}
+    },
+    {
+      "id": "S4",
+      "type": "self-explanation",
+      "title": "Self-explanation 4",
+      "prompt": "为什么索引字段顺序很重要？",
+      "answer_type": "text",
+      "answer": {"text": "遵循最左前缀原则；等值条件字段在前，范围字段在后；ORDER BY的字段顺序要与索引一致", "format": "markdown", "validated": true},
+      "scoring": {"partial": true, "rubric": "提到最左前缀"}
+    }
+  ]
+}

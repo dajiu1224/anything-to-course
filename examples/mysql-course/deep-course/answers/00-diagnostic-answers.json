@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M0", "lesson": "L0",
+    "type": "diagnostic", "title": "模块0诊断测试",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 5
+  },
+  "questions": [
+    {"id": "D1", "type": "multiple-choice", "title": "主键查找方式", "prompt": "SELECT * FROM users WHERE id=5，MySQL如何找到这行？", "answer_type": "text", "options": ["A. 全表扫描", "B. 通过主键索引B+Tree二分查找", "C. 通过哈希查找", "D. 随机读取"], "answer": {"text": "B", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确答案B"}},
+    {"id": "D2", "type": "multiple-choice", "title": "二级索引叶子节点", "prompt": "idx_name(name)索引的叶子节点存储什么？", "answer_type": "text", "options": ["A. 完整行数据", "B. name字段值", "C. name字段值 + 主键id", "D. 主键id"], "answer": {"text": "C", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确答案C"}},
+    {"id": "D3", "type": "multiple-choice", "title": "Using index含义", "prompt": "EXPLAIN的Extra显示Using index，表示什么？", "answer_type": "text", "options": ["A. 用了索引", "B. 覆盖索引扫描，无需回表", "C. 索引下推", "D. 全索引扫描"], "answer": {"text": "B", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确答案B"}},
+    {"id": "D4", "type": "multiple-choice", "title": "LIKE通配符", "prompt": "为什么LIKE '%abc'无法使用索引？", "answer_type": "text", "options": ["A. LIKE操作不支持索引", "B. 前缀通配导致无法确定查找起点", "C. abc的选择性太低", "D. 字符串不能建索引"], "answer": {"text": "B", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确答案B"}},
+    {"id": "D5", "type": "prediction", "title": "联合索引范围查询", "prompt": "索引(a, b, c)，WHERE a=1 AND b>10 AND c=3，c字段能用上索引吗？", "answer_type": "text", "answer": {"text": "不能。b是范围查询后，c在b之后无序，无法用索引过滤c。但b本身可以用。", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答不能并解释原因"}}
+  ]
+}

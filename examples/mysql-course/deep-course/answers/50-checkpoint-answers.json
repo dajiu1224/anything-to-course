@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M5", "lesson": "L99",
+    "type": "checkpoint", "title": "模块5主从复制检查点",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 15
+  },
+  "questions": [
+    {"id": "FR1", "type": "free-recall", "title": "自由回忆1 三个关键线程", "prompt": "主从复制三个关键线程及各自职责", "answer_type": "text", "answer": {"text": "主库dump线程：推送binlog。从库I/O线程：接收binlog写relay log。从库SQL线程：读relay log重放事务", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "答出3个线程"}},
+    {"id": "FR2", "type": "free-recall", "title": "自由回忆2 GTID优势", "prompt": "GTID相比位点的3个优势", "answer_type": "text", "answer": {"text": "自动定位（自动计算差集）；自动故障转移；避免重复执行（去重机制）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "答出2个以上"}},
+    {"id": "FR3", "type": "free-recall", "title": "自由回忆3 半同步vs异步", "prompt": "半同步复制和异步复制的区别", "answer_type": "text", "answer": {"text": "异步：主库不等待从库确认（性能高，可能丢数据）。半同步：主库等待至少一个从库确认（数据安全，性能下降10-20%）", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "正确区分确认机制"}},
+    {"id": "FA1", "type": "flow-analysis", "title": "复制流程排序", "prompt": "主从复制的完整流程", "answer_type": "text", "answer": {"text": "主库事务提交写binlog→dump线程读取binlog推送给从库→从库I/O线程接收写relay log→SQL线程读取relay log重放事务", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "按正确顺序描述"}},
+    {"id": "FA2", "type": "flow-analysis", "title": "主从延迟诊断", "prompt": "SHOW REPLICA STATUS显示Seconds_Behind_Source=300，可能原因和解决方案？", "answer_type": "text", "answer": {"text": "原因：大事务；从库单线程回放瓶颈；网络延迟。解决：拆分大事务；并行复制(replica_parallel_workers)；网络优化；从库加配置", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出1个原因和1个方案"}},
+    {"id": "D1", "type": "design", "title": "主库宕机切换方案", "prompt": "主库宕机，从库(1-100)、从库(1-95)，设计完整的GTID故障切换步骤", "answer_type": "code", "answer": {"text": "1.确认从库数据完整：STOP REPLICA IO_THREAD; SHOW REPLICA STATUS\\G。2.提升GTID最大的从库为主库：STOP REPLICA; RESET REPLICA ALL; RESET MASTER。3.其他从库指向新主库：CHANGE MASTER TO MASTER_AUTO_POSITION=1; START REPLICA。4.验证一致性：比较GTID集合。数据安全：半同步复制", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述完整切换流程"}},
+    {"id": "D2", "type": "design", "title": "高可用方案选择", "prompt": "金融系统（数据零丢失）vs 日志系统（高性能），分别选什么高可用方案？", "answer_type": "text", "answer": {"text": "金融：MGR（Paxos一致性、自动故障转移、零丢失）或半同步+自动切换工具。日志：异步复制（性能高，可容忍少量丢失）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出差异化方案"}}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M3", "lesson": "L1",
+    "type": "lesson", "title": "InnoDB核心原理",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "为什么不能直接更新磁盘文件？redo log和binlog区别？为什么需要两份日志？", "answer_type": "text", "answer": {"text": "磁盘随机IO性能差。redo log是InnoDB层物理日志循环写，binlog是Server层逻辑日志追加写。两份日志：历史原因（MyISAM只有binlog），各司其职（redo=crash-safe，binlog=主从复制）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少回答2个问题"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "MySQL逻辑架构分为哪两层？Server层包含哪些组件？", "answer_type": "text", "answer": {"text": "Server层和存储引擎层。Server层：连接器、查询缓存（8.0移除）、分析器、优化器、执行器", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确回答架构分层"}},
+    {"id": "P3", "type": "prediction", "title": "Learner Attempt 2", "prompt": "事务提交时redo log的写入策略有哪些？Buffer Pool的作用是什么？", "answer_type": "text", "answer": {"text": "0=每秒写盘；1=每次提交写盘（默认）；2=每次写OS cache。Buffer Pool：缓存数据页和索引页，减少磁盘IO", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "正确描述三种策略"}},
+    {"id": "F1", "type": "completion", "title": "Completion Task 架构填空", "prompt": "MySQL逻辑架构分为______层和______层。InnoDB核心组件：______缓存数据页；______实现crash-safe；______实现回滚和MVCC。", "answer_type": "text", "answer": {"text": "Server层和存储引擎层。Buffer Pool；Redo Log；Undo Log", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "正确填写所有空"}},
+    {"id": "I1", "type": "independent", "title": "独立任务 高并发计数器优化", "prompt": "高并发更新counters表性能差的原因？提出优化方案（不改表结构）", "answer_type": "text", "answer": {"text": "原因：行锁争用、事务冲突、redo log争用。方案：分片计数器（水平拆分多行）；Redis缓存+批量刷写；异步队列", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别锁争用问题并给出方案"}},
+    {"id": "R1", "type": "retry", "title": "Retry 大事务影响", "prompt": "UPDATE orders SET status='PROCESSED' WHERE created_at < '2024-01-01'影响100万行，大事务有什么影响？如何优化？", "answer_type": "text", "answer": {"text": "影响：redo log占用大；undo log膨胀；锁持有时间长；主从延迟。优化：分批处理（每次10000行）；降低隔离级别；业务拆分", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提2个影响和1个优化"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "redo log和binlog的主要区别？", "answer_type": "text", "answer": {"text": "层级（InnoDB vs Server）、格式（物理 vs 逻辑）、用途（crash-safe vs 主从复制）", "format": "plain", "validated": true}, "scoring": {"partial": true, "rubric": "至少提2个区别"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "为什么不能直接更新磁盘？", "answer_type": "text", "answer": {"text": "随机IO性能差", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "提到随机IO"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "Buffer Pool的作用？", "answer_type": "text", "answer": {"text": "缓存数据页，减少磁盘IO", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确描述"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么不能直接更新磁盘？", "answer_type": "text", "answer": {"text": "磁盘随机IO性能差（毫秒级）；无法保证原子性。通过Buffer Pool+redo log实现高性能和一致性", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释随机IO和原子性"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "redo log为什么是物理日志？", "answer_type": "text", "answer": {"text": "记录'哪个页做了什么修改'（页级），不记录完整SQL，文件体积小，恢复快", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释页级修改"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "为什么redo log可以循环写？", "answer_type": "text", "answer": {"text": "通过checkpoint机制，已持久化的数据不需要再保留，环形缓冲区", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释checkpoint"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "Buffer Pool如何减少IO？", "answer_type": "text", "answer": {"text": "缓存数据页；读操作先查缓存；写操作先写缓存，异步刷盘", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述读写缓存流程"}}
+  ]
+}

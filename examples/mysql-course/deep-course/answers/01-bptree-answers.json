@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程",
+    "module": "M0",
+    "lesson": "L1",
+    "type": "lesson",
+    "title": "B+Tree与索引结构",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {
+      "id": "P1",
+      "type": "prediction",
+      "title": "Hook分析题",
+      "prompt": "你加了索引idx_user_status (user_id, status)后查询仍慢，为什么？",
+      "answer_type": "text",
+      "answer": {
+        "text": "常见原因：1. 数据量问题-用户1001对应大量记录需要回表；2. 统计信息过时；3. 索引没有覆盖SELECT *；4. 还未生效。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "回答出任意2个原因即得分"
+      }
+    },
+    {
+      "id": "P2",
+      "type": "prediction",
+      "title": "Learner Attempt 问题1",
+      "prompt": "InnoDB如何利用主键索引找到id=3的行？请描述查找路径",
+      "answer_type": "text",
+      "answer": {
+        "text": "1. 从B+Tree根节点开始；2. 比较键值，确定下探方向；3. 递归直至叶子节点；4. 叶子节点直接返回完整行（聚簇索引叶子节点存完整行）",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "完整描述四步流程"
+      }
+    },
+    {
+      "id": "P3",
+      "type": "prediction",
+      "title": "Learner Attempt 问题2",
+      "prompt": "如果没有索引，MySQL需要读取多少数据页？",
+      "answer_type": "number",
+      "answer": {
+        "text": "需要全表扫描，读取所有数据页",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": false,
+        "rubric": "回答'全表扫描'或'读取所有数据页'即正确"
+      }
+    },
+    {
+      "id": "F1",
+      "type": "fill-table",
+      "title": "Completion Task 表格填空",
+      "table": {
+        "headers": ["步骤", "描述"],
+        "rows": [
+          {"cells": ["1", "从二级索引idx_user_created的根节点开始"]},
+          {"cells": ["2", "定位到user_id=100的起始位置"]},
+          {"cells": ["3", "沿着叶子节点链表向后扫描，筛选created_at > '2024-01-01'"]},
+          {"cells": ["4", "叶子节点直接返回 ______"], "answer_cell": {"row": 4, "col": 1, "answer": "主键id", "validated": true}},
+          {"cells": ["5", "是否需要回表？______"], "answer_cell": {"row": 5, "col": 1, "answer": "是", "validated": true}}
+        ]
+      },
+      "answer": {
+        "cells": [
+          {"row": 4, "col": 1, "answer": "主键id", "validated": true},
+          {"row": 5, "col": 1, "answer": "是", "validated": true}
+        ]
+      }
+    },
+    {
+      "id": "I1",
+      "type": "independent",
+      "title": "Independent Task 索引设计",
+      "prompt": "为orders表设计最优联合索引，支持WHERE user_id=1001 AND status='PAID' AND created_at>'2024-01-01' ORDER BY created_at DESC LIMIT 10",
+      "answer_type": "code",
+      "answer": {
+        "text": "```sql\nINDEX idx_user_status_time (user_id, status, created_at)\n```",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "索引顺序正确且包含所有WHERE和ORDER BY字段"
+      }
+    },
+    {
+      "id": "R1",
+      "type": "retry",
+      "title": "Retry 分析题",
+      "prompt": "查询WHERE user_id IN (1, 2, 3)会走索引吗？为什么？",
+      "answer_type": "text",
+      "answer": {
+        "text": "会走索引。IN(1, 2, 3)本质是多个等值查询，MySQL会走索引。但可能性能差，因为user_id=1和2对应大量记录，需要大量回表。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "回答'会走索引'且解释IN是等值查询"
+      }
+    },
+    {
+      "id": "E1",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 1",
+      "prompt": "二级索引的叶子节点存储什么？",
+      "answer_type": "text",
+      "answer": {
+        "text": "索引值 + 主键值",
+        "format": "plain",
+        "validated": true
+      },
+      "scoring": {
+        "partial": false,
+        "rubric": "准确回答'索引值+主键值'或类似表述"
+      }
+    },
+    {
+      "id": "E2",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 2",
+      "prompt": "主键查询和二级索引查询的IO次数差异主要原因是什么？",
+      "answer_type": "text",
+      "answer": {
+        "text": "回表",
+        "format": "plain",
+        "validated": true
+      },
+      "scoring": {
+        "partial": false,
+        "rubric": "准确回答'回表'即可"
+      }
+    },
+    {
+      "id": "E3",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 3",
+      "prompt": "覆盖索引的定义是什么？",
+      "answer_type": "text",
+      "answer": {
+        "text": "索引包含查询所需所有字段，无需回表",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": false,
+        "rubric": "准确描述覆盖索引定义"
+      }
+    },
+    {
+      "id": "S1",
+      "type": "self-explanation",
+      "title": "Self-explanation 1",
+      "prompt": "为什么聚簇索引的叶子节点存储完整行，而二级索引只存主键？",
+      "answer_type": "text",
+      "answer": {
+        "text": "聚簇索引就是数据本身，主键是每行唯一标识；如果也只存主键，需要额外寻址。代价：每张表只能有一个聚簇索引；数据物理顺序就是主键顺序。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "解释聚簇索引即数据本身"
+      }
+    },
+    {
+      "id": "S2",
+      "type": "self-explanation",
+      "title": "Self-explanation 2",
+      "prompt": "范围查询BETWEEN 20 AND 30，B+Tree叶子节点链表如何加速？",
+      "answer_type": "text",
+      "answer": {
+        "text": "找到age=20的叶子节点后，沿链表向右扫描到age=30即可。无序存储时需要全表扫描。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "解释链表支持顺序扫描"
+      }
+    },
+    {
+      "id": "S3",
+      "type": "self-explanation",
+      "title": "Self-explanation 3",
+      "prompt": "二级索引的回表为什么是随机IO？",
+      "answer_type": "text",
+      "answer": {
+        "text": "二级索引的id值是按索引字段排序的，对应主键物理位置随机分散。随机IO比顺序IO慢100-1000倍（磁头寻道时间）。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "解释随机IO和顺序IO差异"
+      }
+    },
+    {
+      "id": "S4",
+      "type": "self-explanation",
+      "title": "Self-explanation 4",
+      "prompt": "如果主键是UUID，聚簇索引会有什么问题？",
+      "answer_type": "text",
+      "answer": {
+        "text": "UUID是随机值，频繁触发页分裂，页碎片化导致更多磁盘IO。推荐使用自增INT/BIGINT或有序UUID（UUIDv7）。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {
+        "partial": true,
+        "rubric": "解释页分裂和碎片化问题"
+      }
+    }
+  ]
+}

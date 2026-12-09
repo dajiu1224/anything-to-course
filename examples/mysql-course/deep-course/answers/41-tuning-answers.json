@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M4", "lesson": "L1",
+    "type": "lesson", "title": "性能调优参数",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Hook分析题", "prompt": "32核64G内存2T SSD，max_connections应设多少？innodb_buffer_pool_size设多少？innodb_flush_log_at_trx_commit设多少？", "answer_type": "text", "answer": {"text": "max_connections=3000（每连接最少256KB）；innodb_buffer_pool_size=40G（60-70%内存）；innodb_flush_log_at_trx_commit=1（数据安全）", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出合理配置值"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 1", "prompt": "max_connections过大会有什么问题？innodb_buffer_pool_size与性能的关系？", "answer_type": "text", "answer": {"text": "max_connections过大：每连接256KB-64MB，3000连接最少750MB；线程切换开销大。buffer_pool_size越大，命中率越高（>99%为佳），越少读盘IO", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "描述内存和线程切换问题"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 参数类型", "table": {"headers": ["参数", "类型（全局/连接级）", "说明"], "rows": [{"cells": ["max_connections", "______", "最大连接数"]}, {"cells": ["innodb_buffer_pool_size", "______", "缓冲池大小"]}, {"cells": ["innodb_flush_log_at_trx_commit", "______", "redo写入策略"]}, {"cells": ["sync_binlog", "______", "binlog写入策略"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "全局", "validated": true}, {"row": 2, "col": 1, "answer": "全局", "validated": true}, {"row": 3, "col": 1, "answer": "全局", "validated": true}, {"row": 4, "col": 1, "answer": "全局", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 报表系统优化", "prompt": "nightly报表，大量聚合查询。如何配置参数优化报表性能？如何避免影响线上业务？", "answer_type": "text", "answer": {"text": "配置：sort_buffer_size=16M；join_buffer_size=16M；tmp_table_size=2G。避免影响：使用从库执行报表（读写分离）；低优先级执行；低峰期运行", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "给出参数配置和隔离方案"}},
+    {"id": "R1", "type": "retry", "title": "Retry 高并发写入瓶颈", "prompt": "写入QPS达10000，性能瓶颈在哪里？如何优化？", "answer_type": "text", "answer": {"text": "瓶颈：redo log争用（磁盘IO达上限）、行锁争用、binlog fsync（sync_binlog=1）。优化：增大redo log文件；分库分表；异步提交", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别1个瓶颈并给出优化"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "Buffer Pool命中率应该达到多少？", "answer_type": "text", "answer": {"text": "> 99%", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "innodb_flush_log_at_trx_commit=1的含义？", "answer_type": "text", "answer": {"text": "每次提交写盘", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "sort_buffer_size是什么级别？", "answer_type": "text", "answer": {"text": "连接级", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么max_connections不宜过大？", "answer_type": "text", "answer": {"text": "每个连接占用内存；线程切换开销大；可能耗尽系统资源", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "至少提1个原因"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "Buffer Pool命中率低于99%说明什么？", "answer_type": "text", "answer": {"text": "缓冲池太小；查询频繁读盘；需要增大buffer pool或优化查询", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释需要增大buffer pool"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "为什么redo log设置为0有风险？", "answer_type": "text", "answer": {"text": "系统崩溃可能丢失1秒内的数据（1秒内的redo log未写盘）", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释1秒数据丢失"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "sort_buffer_size是连接级别，有什么影响？", "answer_type": "text", "answer": {"text": "每个连接独占，500个连接×4MB=2GB，配置过大会导致内存不足", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "计算总内存占用"}}
+  ]
+}

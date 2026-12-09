@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程",
+    "module": "M0",
+    "lesson": "L2",
+    "type": "lesson",
+    "title": "EXPLAIN执行计划解读",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {
+      "id": "P1",
+      "type": "prediction",
+      "title": "Hook分析题",
+      "prompt": "EXPLAIN显示key: idx_email, type: range但查询仍慢，为什么？Extra: Using index condition是好是坏？",
+      "answer_type": "text",
+      "answer": {
+        "text": "走了索引但rows:5000需要大量回表。Using index condition是索引下推(ICP)，在索引层过滤，不代表不回表。真正快的是Using index（覆盖索引）。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "区分ICP和覆盖索引"}
+    },
+    {
+      "id": "P2",
+      "type": "prediction",
+      "title": "Learner Attempt 问题1",
+      "prompt": "access_type: ALL表示什么？",
+      "answer_type": "text",
+      "answer": {"text": "全表扫描，没有使用索引", "format": "plain", "validated": true},
+      "scoring": {"partial": false, "rubric": "准确回答全表扫描"}
+    },
+    {
+      "id": "P3",
+      "type": "prediction",
+      "title": "Learner Attempt 问题2",
+      "prompt": "rows_examined_per_scan: 99963与rows_produced_per_join: 499的差异说明什么？",
+      "answer_type": "text",
+      "answer": {
+        "text": "扫描了99963行但只返回499行，过滤率约0.5%，说明索引过滤效率不高，大量行被server层过滤。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "解释扫描行和返回行的差距"}
+    },
+    {
+      "id": "F1",
+      "type": "fill-table",
+      "title": "Completion Task 填空",
+      "table": {
+        "headers": ["字段", "含义"],
+        "rows": [
+          {"cells": ["type: ref", "______"]},
+          {"cells": ["key: idx_name_age_position", "______"]},
+          {"cells": ["rows: 1", "______"]},
+          {"cells": ["Extra: Using index", "______"]},
+          {"cells": ["查询速度", "______"]}
+        ]
+      },
+      "answer": {
+        "cells": [
+          {"row": 1, "col": 1, "answer": "非唯一索引等值匹配", "validated": true},
+          {"row": 2, "col": 1, "answer": "实际使用了idx_name_age_position索引", "validated": true},
+          {"row": 3, "col": 1, "answer": "估算扫描1行", "validated": true},
+          {"row": 4, "col": 1, "answer": "覆盖索引，无需回表", "validated": true},
+          {"row": 5, "col": 1, "answer": "快", "validated": true}
+        ]
+      }
+    },
+    {
+      "id": "I1",
+      "type": "independent",
+      "title": "独立任务 执行计划分析",
+      "prompt": "分析type:ALL, Extra:Using where;Using temporary;Using filesort的订单查询，为什么走全表扫描？如何优化？",
+      "answer_type": "text",
+      "answer": {
+        "text": "1. status字段无索引；2. Using temporary表示用临时表GROUP BY；3. Using filesort表示额外排序。优化：添加INDEX idx_status_user(status, user_id)；查询改写避免排序。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "识别3个问题并提出至少2种优化方案"}
+    },
+    {
+      "id": "R1",
+      "type": "retry",
+      "title": "Retry 分析题",
+      "prompt": "有idx_created索引，但EXPLAIN显示type:ALL key:NULL，为什么？",
+      "answer_type": "text",
+      "answer": {
+        "text": "1. created_at > '2024-01-01'返回大部分数据，优化器认为全表扫描更快；2. 统计信息过时；3. 索引选择性差。解决：ANALYZE TABLE更新统计信息，或使用FORCE INDEX。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "至少说出1个合理原因"}
+    },
+    {
+      "id": "E1",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 1",
+      "prompt": "Extra: Using index表示什么？",
+      "answer_type": "text",
+      "answer": {"text": "覆盖索引，无需回表", "format": "plain", "validated": true},
+      "scoring": {"partial": false, "rubric": "准确描述覆盖索引"}
+    },
+    {
+      "id": "E2",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 2",
+      "prompt": "access_type中哪种类型性能最差？",
+      "answer_type": "text",
+      "answer": {"text": "ALL（全表扫描）", "format": "plain", "validated": true},
+      "scoring": {"partial": false, "rubric": "回答ALL"}
+    },
+    {
+      "id": "E3",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 3",
+      "prompt": "rows是10000但实际只返回10行，可能是什么原因？",
+      "answer_type": "text",
+      "answer": {"text": "统计信息过时，优化器估算不准；或者WHERE条件过滤性强", "format": "markdown", "validated": true},
+      "scoring": {"partial": true, "rubric": "提到统计信息问题"}
+    },
+    {
+      "id": "S1",
+      "type": "self-explanation",
+      "title": "Self-explanation 1",
+      "prompt": "为什么access_type:ALL时，key列是NULL？",
+      "answer_type": "text",
+      "answer": {"text": "全表扫描不使用索引，所以key为NULL，possible_keys也可能为NULL", "format": "markdown", "validated": true},
+      "scoring": {"partial": false, "rubric": "解释全表扫描不用索引"}
+    },
+    {
+      "id": "S2",
+      "type": "self-explanation",
+      "title": "Self-explanation 2",
+      "prompt": "Using index condition和Using index有什么本质区别？",
+      "answer_type": "text",
+      "answer": {"text": "Using index condition=ICP，在索引层过滤后仍需回表；Using index=覆盖索引，完全不需要回表", "format": "markdown", "validated": true},
+      "scoring": {"partial": false, "rubric": "正确区分两者回表行为"}
+    },
+    {
+      "id": "S3",
+      "type": "self-explanation",
+      "title": "Self-explanation 3",
+      "prompt": "如果rows显示1，但查询很慢，可能是什么原因？",
+      "answer_type": "text",
+      "answer": {"text": "1. 扫描1行但回表代价高（大字段、宽表）；2. 索引选择错误；3. 系统负载高", "format": "markdown", "validated": true},
+      "scoring": {"partial": true, "rubric": "至少提1个合理原因"}
+    },
+    {
+      "id": "S4",
+      "type": "self-explanation",
+      "title": "Self-explanation 4",
+      "prompt": "什么时候range扫描反而比ALL慢？",
+      "answer_type": "text",
+      "answer": {"text": "范围太大（如id > 0扫描全表）；回表代价极高（大量随机IO）", "format": "markdown", "validated": true},
+      "scoring": {"partial": true, "rubric": "解释范围大时回表成本"}
+    }
+  ]
+}

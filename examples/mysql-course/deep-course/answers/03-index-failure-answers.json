@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程",
+    "module": "M0",
+    "lesson": "L3",
+    "type": "lesson",
+    "title": "索引失效场景",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {
+      "id": "P1",
+      "type": "prediction",
+      "title": "Learner Attempt 索引失效场景列举",
+      "prompt": "列举5种常见的索引失效场景",
+      "answer_type": "text",
+      "answer": {
+        "text": "1. %前缀模糊匹配（LIKE '%abc'）；2. OR条件；3. 隐式类型转换（id = '123'）；4. 函数/表达式包裹索引字段（YEAR(date)=2024）；5. 最左前缀断裂",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "答出4个及以上得满分"}
+    },
+    {
+      "id": "F1",
+      "type": "fill-table",
+      "title": "Completion Task 索引失效判断",
+      "table": {
+        "headers": ["场景", "是否失效", "原因"],
+        "rows": [
+          {"cells": ["LIKE '%abc'", "______", "______"]},
+          {"cells": ["YEAR(date) = 2024", "______", "______"]},
+          {"cells": ["id = '123' (id是INT)", "______", "______"]},
+          {"cells": ["a=1 AND c=3 (索引idx(a,b,c))", "______", "______"]}
+        ]
+      },
+      "answer": {
+        "cells": [
+          {"row": 1, "col": 1, "answer": "是", "validated": true},
+          {"row": 1, "col": 2, "answer": "无法确定起始点，B+Tree有序", "validated": true},
+          {"row": 2, "col": 1, "answer": "是", "validated": true},
+          {"row": 2, "col": 2, "answer": "索引字段被函数包裹", "validated": true},
+          {"row": 3, "col": 1, "answer": "是", "validated": true},
+          {"row": 3, "col": 2, "answer": "隐式类型转换", "validated": true},
+          {"row": 4, "col": 1, "answer": "是", "validated": true},
+          {"row": 4, "col": 2, "answer": "跳过b字段，最左前缀断裂", "validated": true}
+        ]
+      }
+    },
+    {
+      "id": "I1",
+      "type": "independent",
+      "title": "独立任务 三查询优化",
+      "prompt": "针对name LIKE '%Zhang%'、YEAR(created_at)=2024、email='Zhang' OR phone='Zhang'三个失效查询分别提出优化方案",
+      "answer_type": "code",
+      "answer": {
+        "text": "查询1：全文索引或ES。查询2：改为范围查询created_at BETWEEN '2024-01-01' AND '2024-12-31'，或函数索引(YEAR(created_at))。查询3：改用UNION分别查询。",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "每个查询至少一个可行方案"}
+    },
+    {
+      "id": "R1",
+      "type": "retry",
+      "title": "Retry 分析题",
+      "prompt": "name LIKE '%iPhone%'导致整个查询无法用索引，如何优化？",
+      "answer_type": "text",
+      "answer": {
+        "text": "方案1：全文索引MATCH(name) AGAINST('+iPhone' IN BOOLEAN MODE)；方案2：改为前缀LIKE 'iPhone%'；方案3：Elasticsearch",
+        "format": "markdown",
+        "validated": true
+      },
+      "scoring": {"partial": true, "rubric": "至少1个可行方案"}
+    },
+    {
+      "id": "E1",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 1",
+      "prompt": "为什么%前缀模糊匹配导致索引失效？",
+      "answer_type": "text",
+      "answer": {"text": "无法确定起始点，B+Tree是有序结构", "format": "plain", "validated": true},
+      "scoring": {"partial": false, "rubric": "提到无法确定起始点"}
+    },
+    {
+      "id": "E2",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 2",
+      "prompt": "为什么函数包裹索引字段导致索引失效？",
+      "answer_type": "text",
+      "answer": {"text": "索引是基于原始值的，函数改变了值，无法利用索引", "format": "plain", "validated": true},
+      "scoring": {"partial": false, "rubric": "解释索引基于原始值"}
+    },
+    {
+      "id": "E3",
+      "type": "exit-ticket",
+      "title": "Exit Ticket 3",
+      "prompt": "最左前缀原则的含义？",
+      "answer_type": "text",
+      "answer": {"text": "联合索引必须从最左字段开始使用，断裂后后续字段无法利用索引", "format": "markdown", "validated": true},
+      "scoring": {"partial": false, "rubric": "准确描述最左前缀"}
+    },
+    {
+      "id": "S1",
+      "type": "self-explanation",
+      "title": "Self-explanation 1",
+      "prompt": "为什么%前缀模糊匹配无法使用索引？",
+      "answer_type": "text",
+      "answer": {"text": "B+Tree按前缀有序排列，'%abc'开头是通配符无法定位起点，只能全表扫描", "format": "markdown", "validated": true},
+      "scoring": {"partial": false, "rubric": "解释B+Tree有序性"}
+    },
+    {
+      "id": "S2",
+      "type": "self-explanation",
+      "title": "Self-explanation 2",
+      "prompt": "为什么函数包裹索引字段导致失效？",
+      "answer_type": "text",
+      "answer": {"text": "索引按原始值排序，YEAR(date)改变了值域，无法在索引树中定位", "format": "markdown", "validated": true},
+      "scoring": {"partial": false, "rubric": "解释值域改变"}
+    },
+    {
+      "id": "S3",
+      "type": "self-explanation",
+      "title": "Self-explanation 3",
+      "prompt": "最左前缀断裂为什么导致后续字段无法用索引？",
+      "answer_type": "text",
+      "answer": {"text": "B+Tree按(a,b,c)字典序排列，跳过b后c在树中无序，无法二分定位", "format": "markdown", "validated": true},
+      "scoring": {"partial": true, "rubric": "解释字典序排列"}
+    },
+    {
+      "id": "S4",
+      "type": "self-explanation",
+      "title": "Self-explanation 4",
+      "prompt": "为什么小基数字段不适合建索引？",
+      "answer_type": "text",
+      "answer": {"text": "选择性差（如性别只有2个值），优化器认为全表扫描更快", "format": "markdown", "validated": true},
+      "scoring": {"partial": false, "rubric": "解释选择性差"}
+    }
+  ]
+}

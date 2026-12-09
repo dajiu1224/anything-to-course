@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "course": "MySQL深入自学课程", "module": "M1", "lesson": "L4",
+    "type": "lesson", "title": "JOIN优化",
+    "generated_by": "anything-to-course",
+    "generated_at": "2026-12-09T07:52:10+08:00",
+    "question_count": 17
+  },
+  "questions": [
+    {"id": "P1", "type": "prediction", "title": "Learner Attempt 1", "prompt": "什么是NLJ（Nested Loop Join）？", "answer_type": "text", "answer": {"text": "嵌套循环连接。从驱动表读取一行，通过被驱动表索引查找匹配行，循环直到驱动表遍历完。适合驱动表小、被驱动表有索引的场景。", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述循环和索引查找"}},
+    {"id": "P2", "type": "prediction", "title": "Learner Attempt 2", "prompt": "什么是BNL（Block Nested Loop）？", "answer_type": "text", "answer": {"text": "块嵌套循环连接。将驱动表数据加载到join buffer，扫描被驱动表匹配。适合驱动表中等大小、被驱动表无索引的场景。", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "描述join buffer机制"}},
+    {"id": "P3", "type": "prediction", "title": "Learner Attempt 3", "prompt": "什么情况下驱动表选择错误？如何通过索引优化JOIN？", "answer_type": "text", "answer": {"text": "大表作为驱动表、被驱动表无索引时选择错误。优化：小表驱动大表；确保被驱动表JOIN字段有索引；STRAIGHT_JOIN强制顺序。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提到小表驱动大表原则"}},
+    {"id": "F1", "type": "fill-table", "title": "Completion Task 填空", "table": {"headers": ["问题", "答案"], "rows": [{"cells": ["驱动表", "______"]}, {"cells": ["被驱动表", "______"]}, {"cells": ["驱动表访问类型", "______"]}, {"cells": ["被驱动表访问类型", "______"]}, {"cells": ["总IO估算", "______"]}]}, "answer": {"cells": [{"row": 1, "col": 1, "answer": "customers", "validated": true}, {"row": 2, "col": 1, "answer": "orders", "validated": true}, {"row": 3, "col": 1, "answer": "ref（idx_city等值匹配）", "validated": true}, {"row": 4, "col": 1, "answer": "ref（idx_customer等值匹配）", "validated": true}, {"row": 5, "col": 1, "answer": "100 + 100 × 1 = 101", "validated": true}]}},
+    {"id": "I1", "type": "independent", "title": "独立任务 三表JOIN优化", "prompt": "users JOIN orders JOIN products，WHERE u.status=1 AND p.category='Electronics'。分析JOIN顺序、索引是否足够、优化建议。", "answer_type": "text", "answer": {"text": "顺序：users(过滤status=1)→orders(idx_user)→products(主键)。索引问题：orders.product_id无索引。优化：ALTER TABLE orders ADD INDEX idx_product(product_id)。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "识别product_id索引缺失"}},
+    {"id": "R1", "type": "retry", "title": "Retry 大表JOIN", "prompt": "users 100万 JOIN orders 500万，可能遇到什么问题？如何优化？", "answer_type": "text", "answer": {"text": "问题：全表扫描驱动表、100万次索引查找、IO量巨大。优化：status加索引、按user_id分批处理、聚合替代明细查询。", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提出索引和分批方案"}},
+    {"id": "E1", "type": "exit-ticket", "title": "Exit Ticket 1", "prompt": "NLJ的全称是什么？", "answer_type": "text", "answer": {"text": "Nested Loop Join", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E2", "type": "exit-ticket", "title": "Exit Ticket 2", "prompt": "BNL的全称是什么？", "answer_type": "text", "answer": {"text": "Block Nested Loop", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "E3", "type": "exit-ticket", "title": "Exit Ticket 3", "prompt": "驱动表的选择原则是什么？", "answer_type": "text", "answer": {"text": "小表驱动大表", "format": "plain", "validated": true}, "scoring": {"partial": false, "rubric": "正确回答"}},
+    {"id": "S1", "type": "self-explanation", "title": "Self-explanation 1", "prompt": "为什么NLJ比BNL快？", "answer_type": "text", "answer": {"text": "NLJ利用索引，被驱动表查找O(log n)；BNL需全表扫描O(n)", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "对比复杂度"}},
+    {"id": "S2", "type": "self-explanation", "title": "Self-explanation 2", "prompt": "什么时候应该强制使用STRAIGHT_JOIN？", "answer_type": "text", "answer": {"text": "优化器选择错误的驱动表；你知道更优的JOIN顺序", "format": "markdown", "validated": true}, "scoring": {"partial": true, "rubric": "提到优化器选择错误时"}},
+    {"id": "S3", "type": "self-explanation", "title": "Self-explanation 3", "prompt": "为什么被驱动表的索引很重要？", "answer_type": "text", "answer": {"text": "没有索引时每次驱动表行都需全表扫描；有索引时每次查找O(log n)", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释索引降低复杂度"}},
+    {"id": "S4", "type": "self-explanation", "title": "Self-explanation 4", "prompt": "join_buffer的作用是什么？", "answer_type": "text", "answer": {"text": "缓存驱动表数据，减少被驱动表扫描次数", "format": "markdown", "validated": true}, "scoring": {"partial": false, "rubric": "解释缓存作用"}}
+  ]
+}
