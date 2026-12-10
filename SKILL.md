@@ -337,9 +337,47 @@ A：
 
 这段内容会在 AI 生成课程时自动包含在 `00-syllabus.md` 里，学习者能立即看到所有按钮功能和使用方法。
 
+## 课时设计原则（禁止跨课超前引入）
+
+每节课的**完成任务只能使用该课时已讲过的概念**，禁止在练习中出现下一课时才会讲解的术语或工具。
+
+**反例**：
+- L1（B+Tree 结构）的完成任务中出现 `EXPLAIN SELECT...` 和 key_len 计算 ❌
+  - EXPLAIN 是 L2 才讲的工具，key_len 是 L2 的核心概念
+  - 学习者会被迫提前学习下一课的内容，打乱学习节奏
+
+**正例**：
+- L1 完成任务只考查：B+Tree 物理结构、叶子节点存储内容、树高计算、聚簇 vs 二级索引、回表概念
+- L2 完成任务才引入 EXPLAIN、type、key_len、Extra 等
+
+**执行方法**：编写完成任务前，逐项检查：每道题引用的所有概念 ⊆ 本课时已讲的章节。
+
+---
+
+## 答案文件命名规范
+
+**强制命名格式**：`{module_num}{lesson_num}-{slug}-answers.md`
+
+| 示例 | 对应课时 | 说明 |
+|-----|--------|------|
+| `01-B+Tree索引数据结构深度解析-answers.md` | M0-L1 | module_00 L1 → `01-{slug}-answers.md`，**必须有** `-answers.md` **后缀** |
+| `02-EXPLAIN执行计划深度分析-answers.md` | M0-L2 | module_00 L2 → `02-{slug}-answers.md` |
+| `03-索引使用综合案例与失效场景-answers.md` | M0-L3 | module_00 L3 → `03-{slug}-answers.md` |
+| `11-覆盖索引与索引下推优化-answers.md` | M1-L1 | module_01 L1 → `11-{slug}-answers.md` |
+
+**为什么必须有 `-answers.md` 后缀**：
+
+`build.py` 的 `find_lesson_answer_file()` 两轮搜索策略：
+1. **第一轮**：优先查找 `{num}-{slug}-answers.md`（新格式，完整答案）
+2. **第二轮**：降级查找 `{num}-{slug}.md`（旧格式，可能不完整）
+
+如果新旧文件混在同一目录，新格式必须有 `-answers.md` 后缀才能被优先匹配，否则旧文件会被意外命中，导致答案缺失。
+
+---
+
 ## 答案文件格式规范
 
-### Markdown 答案文件（`answers/XX-answers.md`）
+### Markdown 答案文件（`answers/{num}-{slug}-answers.md`）
 
 ```markdown
 # 答案：<课时标题>
