@@ -248,3 +248,104 @@ ALTER TABLE orders ADD INDEX idx_user_status (user_id, status);
 - [ ] 答案文件表格填空部分有 `## 表格填空题答案` 章节，答案用 `T{n}-R{row}C{col}` 键值格式（**绝对不是完整答案表格**）
 - [ ] JSON `cells` 数组每项有 `key` 字段（如 `"key": "T1-R1C2"`）
 - [ ] 所有章节标题为中文
+
+## 课件改造指南（面向已有课件）
+
+对于已经构建好的课程（如 JVM、Redis、RocketMQ、并发编程等），如果需要从"练习型"改为"讲解型"，可按以下步骤改造：
+
+### 改造目标
+
+- **删除**：所有练习节（预测性问题、自我解释、完成任务、独立任务、变形练习、出口检验、诊断分析）
+- **保留**：真实场景/诊断分析、原理解析、示例演示、对比分析
+- **新增**：常见误区、面试高频问题、实战延伸（3 个新节）
+
+### 改造步骤
+
+**步骤 1：创建副本目录**
+```bash
+# 假设课程目录为 course/
+mkdir course/deep-course-mermaid
+cp -r course/deep-course/* course/deep-course-mermaid/
+```
+
+**步骤 2：修改 build.py 路径**
+```python
+MODULES_DIR = r"...\course\deep-course-mermaid\modules"
+ANSWERS_DIR = r"...\course\deep-course-mermaid\answers"
+OUTPUT_DIR  = r"...\course\html"  # 或 html-mermaid
+```
+
+**步骤 3：在 template.html 添加 Mermaid.js（如果需要图表）**
+```html
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default' });
+</script>
+```
+
+**步骤 4：处理每个课时文件**
+对每个 `deep-course-mermaid/modules/*/*/` 下的 `.md` 文件：
+1. 删除 7 个练习节
+2. 在 `## 对比分析` 或最后一个内容节之后追加 3 个新节
+
+**步骤 5：运行构建**
+```bash
+cd course
+python build.py
+```
+
+### 新增节的模板
+
+**常见误区（3-4条）**
+```markdown
+## 常见误区
+
+**误区 1：XXX**
+
+说明...
+
+**误区 2：XXX**
+
+说明...
+
+**误区 3：XXX**
+
+说明...
+```
+
+**面试高频问题（5个Q&A）**
+```markdown
+## 面试高频问题
+
+**Q1：XXX？**
+
+答...
+
+**Q2：XXX？**
+
+答...
+
+**Q3：XXX？**
+
+答...
+
+**Q4：XXX？**
+
+答...
+
+**Q5：XXX？**
+
+答...
+```
+
+**实战延伸（1个案例）**
+```markdown
+## 实战延伸
+
+**案例：XXX**
+
+问题描述...
+排查过程...
+解决方案...
+根因总结...
+```
